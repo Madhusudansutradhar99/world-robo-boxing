@@ -1,8 +1,10 @@
-const CACHE='wrb-v4';
+const CACHE='wrb-v5-1795934994';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+  const u=new URL(e.request.url);
+  if(e.request.method!=='GET'||u.origin!==location.origin)return;
+  if(u.hostname==='localhost'||u.hostname==='127.0.0.1'){e.respondWith(fetch(e.request));return;}
   e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).then(r=>{
     if(r&&r.ok){const cp=r.clone();caches.open(CACHE).then(ch=>ch.put(e.request,cp)).catch(()=>{});}
     return r;
