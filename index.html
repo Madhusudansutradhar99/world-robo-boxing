@@ -51,160 +51,179 @@ select,.go{font:inherit;font-size:18px;padding:8px 16px;background:#0a1226;color
 body{font-family:'Chakra Petch','Rajdhani','Bahnschrift Condensed','Segoe UI',sans-serif;touch-action:none;-webkit-tap-highlight-color:transparent}
 #wrbBrand h1,.wrbCardTitle,#msg,#combo,.nm,#mid,#start.go,.wrbPauseTitle,.wrbHeroTitle,.wrbTabBtn{font-family:'Bebas Neue','Chakra Petch','Impact','Arial Narrow',sans-serif!important}
 
-/* ---- IMAGE 1: WRB LEFT FULL-BODY 3D SHOWCASE + RIGHT RIVETED STEEL CARD GRID ---- */
-#menu{background:radial-gradient(circle at 24% 48%,rgba(12,26,56,0.0) 0%,rgba(6,10,20,0.22) 44%,rgba(5,9,18,0.88) 76%)!important;display:flex;flex-direction:row!important;align-items:stretch!important;justify-content:space-between!important;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))!important;gap:12px!important;overflow:hidden!important}
+/* ---- PURE HOLOGRAPHIC WIREFRAME MENU (ZERO HEAVY BOXES / ZERO SOLID CARDS) ---- */
+#menu{background:radial-gradient(circle at 24% 50%,transparent 0%,rgba(4,16,32,0.06) 54%,rgba(2,12,24,0.34) 100%)!important;display:flex;flex-direction:row!important;align-items:stretch!important;justify-content:space-between!important;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))!important;gap:14px!important;overflow:hidden!important}
 #wrbMenuLeft{flex:0 0 42%;min-width:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:4px 0}
-#wrbVsStrip{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:linear-gradient(90deg,rgba(10,16,32,0.92),rgba(14,24,46,0.72));border:1px solid rgba(110,210,255,0.45);border-left:4px solid #ffd24a;border-radius:6px;padding:5px 12px;pointer-events:auto;box-shadow:0 4px 16px #000a}
-.wrbVsTeam{font-size:13px;font-weight:700;letter-spacing:1px;color:#fff}
-.wrbVsTeam span{color:#ffd24a}
-.wrbVsArena{font-size:11px;color:#7ef6ff;letter-spacing:0.8px;border-left:1px solid #fff3;padding-left:8px}
-#wrbHeroBanner{pointer-events:auto;position:relative;max-width:470px;background:linear-gradient(105deg,#d96008 0%,#f59b14 55%,rgba(24,14,8,0.86) 96%);border-left:5px solid #ffe46b;border-radius:6px;padding:10px 14px;box-shadow:0 10px 30px #000c;clip-path:polygon(0 0,97% 0,100% 100%,0 100%)}
-.wrbHeroEyebrow{font-size:11px;font-weight:700;letter-spacing:1.6px;color:#1b0b00;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wrbHeroTitle{font-size:34px;line-height:0.94;letter-spacing:2px;color:#ffffff;text-shadow:0 2px 8px #000c}
-.wrbHeroMeta{font-size:12px;font-weight:700;color:#fff2c6;text-shadow:0 1px 4px #000;margin-top:2px}
-#wrbHeroStats{display:flex;gap:10px;margin-top:5px;font-size:11px;color:#fff;font-weight:700;text-shadow:0 1px 3px #000}
-#wrbLoadRow{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
-#wrbLoadRow label{background:rgba(8,14,28,0.88);border:1px solid #ffd24a88;border-radius:4px;padding:3px 7px;font-size:10px;font-weight:700;color:#ffe699;cursor:pointer;letter-spacing:0.5px}
-#wrbLoadRow label:hover{background:#182b4d;border-color:#fff}
+#wrbVsStrip{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:repeating-linear-gradient(180deg,rgba(105,225,255,0.05) 0 1px,transparent 1px 3px);border:0;border-bottom:1px solid rgba(118,228,255,0.68);border-left:2px solid #80ecff;padding:4px 14px 4px 10px;pointer-events:auto;position:relative}
+#wrbVsStrip::after{content:"";position:absolute;right:0;bottom:-3px;width:24px;height:1px;background:rgba(128,236,255,0.75);transform:skewX(-35deg)}
+.wrbVsTeam{font-size:13px;font-weight:700;letter-spacing:1.4px;color:#d6f8ff;text-shadow:0 0 10px rgba(95,220,255,0.75)}
+.wrbVsTeam span{color:#8cf2ff}
+.wrbVsArena{font-size:11px;color:#ffb478;letter-spacing:1.1px;border-left:1px solid rgba(120,228,255,0.4);padding-left:8px;text-shadow:0 0 8px rgba(255,140,70,0.6)}
+#wrbHeroBanner{pointer-events:auto;position:relative;max-width:460px;background:repeating-linear-gradient(180deg,rgba(100,220,255,0.035) 0 1px,transparent 1px 4px)!important;border:0!important;border-left:1.5px solid rgba(120,232,255,0.75)!important;border-bottom:1px solid rgba(120,232,255,0.42)!important;border-radius:0!important;padding:8px 14px;box-shadow:none!important;clip-path:none!important}
+#wrbHeroBanner::before{content:"";position:absolute;top:0;left:0;width:44px;height:1px;background:#8cf2ff;box-shadow:0 0 8px #7ce8ff}
+#wrbHeroBanner::after{content:"";position:absolute;right:0;bottom:-1px;width:16px;height:12px;border-right:1.5px solid rgba(120,232,255,0.72);border-bottom:1.5px solid rgba(120,232,255,0.72)}
+.wrbHeroEyebrow{font-size:10px;font-weight:700;letter-spacing:2.2px;color:#8aefff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 8px rgba(95,220,255,0.65)}
+.wrbHeroTitle{font-size:36px;line-height:0.94;letter-spacing:3px;color:#e6fbff;text-shadow:0 0 16px rgba(105,230,255,0.85),0 2px 6px #000}
+.wrbHeroMeta{font-size:11px;font-weight:700;color:#ffb982;letter-spacing:1.3px;text-shadow:0 0 8px rgba(255,135,65,0.55);margin-top:2px}
+#wrbHeroStats{display:flex;gap:12px;margin-top:7px;font-size:11px;color:#ccf6ff;font-weight:700;letter-spacing:1px;text-shadow:0 0 8px rgba(90,220,255,0.65);align-items:center;flex-wrap:wrap}
+.wrbHoloStat{display:inline-flex;align-items:center;gap:6px}
+.wrbHoloGauge{display:inline-block;width:54px;height:6px;border:1px solid rgba(118,228,255,0.62);transform:skewX(-26deg);padding:1px;background:transparent}
+.wrbHoloGauge i{display:block;height:100%;background:repeating-linear-gradient(90deg,rgba(125,240,255,0.92) 0 3px,rgba(70,185,255,0.20) 3px 5px);box-shadow:0 0 6px rgba(105,230,255,0.6)}
+#wrbLoadRow{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#wrbLoadRow label{background:rgba(10,36,64,0.22);border:1px solid rgba(120,228,255,0.55);clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);padding:3px 9px;font-size:10px;font-weight:700;color:#b8f4ff;cursor:pointer;letter-spacing:0.8px;text-shadow:0 0 6px rgba(95,220,255,0.5)}
+#wrbLoadRow label:hover{background:rgba(50,155,220,0.26);border-color:#fff;color:#fff}
 
-#wrbMenuRight{flex:1;min-width:0;max-width:57%;display:flex;flex-direction:column;gap:6px;background:linear-gradient(170deg,rgba(12,18,34,0.92),rgba(6,10,20,0.95));border:2px solid rgba(90,190,255,0.42);border-top:3px solid #ffd24a;border-radius:10px;padding:9px 11px;box-shadow:0 14px 44px #000d}
-#wrbTabsRow{display:flex;align-items:center;gap:6px}
-.wrbTabBtn{flex:1;min-width:0;font-size:15px;letter-spacing:1px;padding:6px 7px;border-radius:5px;border:1.5px solid rgba(130,195,255,0.38);background:linear-gradient(180deg,#18243f,#0c1324);color:#b7d4ff;cursor:pointer;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
-.wrbTabBtn small{font-family:'Chakra Petch',sans-serif;font-size:10px;color:#ffd24a;font-weight:700;overflow:hidden;text-overflow:ellipsis;max-width:104px}
-.wrbTabBtn.act{border-color:#ffd24a;background:linear-gradient(180deg,#e67e00,#9e4400);color:#fff;box-shadow:0 0 14px rgba(255,165,30,0.45)}
-#wrbFilterRow{display:flex;align-items:center;gap:6px}
-#wrbFilterRow select,#wrbSearch{font:inherit;font-size:12px;font-weight:700;padding:5px 8px;border-radius:5px;background:#0b1222;color:#eef4ff;border:1px solid #ffd24a66;min-width:0}
+#wrbMenuRight{flex:1;min-width:0;max-width:57%;display:flex;flex-direction:column;gap:7px;position:relative;background:linear-gradient(180deg,rgba(6,22,42,0.22),rgba(4,14,28,0.16)),repeating-linear-gradient(180deg,rgba(110,225,255,0.03) 0 1px,transparent 1px 4px);border:1px solid rgba(114,224,255,0.34);border-top:1.5px solid rgba(130,236,255,0.75);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);padding:9px 12px;backdrop-filter:blur(3px);box-shadow:inset 0 0 28px rgba(70,195,255,0.08)}
+#wrbTabsRow{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(110,220,255,0.26);padding-bottom:4px}
+.wrbTabBtn{flex:1;min-width:0;font-size:15px;letter-spacing:1.4px;padding:5px 8px;border:0;border-bottom:1.5px solid rgba(118,225,255,0.24);background:transparent;color:#9edfff;cursor:pointer;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-shadow:0 0 8px rgba(80,205,255,0.45);transition:all .12s}
+.wrbTabBtn small{font-family:'Chakra Petch',sans-serif;font-size:10px;color:#ffb478;font-weight:700;overflow:hidden;text-overflow:ellipsis;max-width:104px}
+.wrbTabBtn.act{border-bottom:2px solid #8cf2ff;background:linear-gradient(180deg,transparent,rgba(85,215,255,0.16));color:#ffffff;text-shadow:0 0 12px rgba(120,235,255,0.95);box-shadow:inset 0 -8px 14px -10px rgba(110,235,255,0.75)}
+#wrbFilterRow{display:flex;align-items:center;gap:8px}
+#wrbFilterRow select,#wrbSearch{font:inherit;font-size:11px;font-weight:700;padding:4px 9px;background:rgba(6,22,42,0.26);color:#d8f8ff;border:0;border-bottom:1px solid rgba(120,228,255,0.58);border-left:1px solid rgba(120,228,255,0.42);clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);min-width:0;outline:none}
+#wrbFilterRow select option{background:#071528;color:#d8f8ff}
 #mode{flex:1;min-width:140px}
 #wrbSearch{width:168px}
-#wrbGrid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));grid-auto-rows:98px;gap:7px;padding:3px 4px 4px 2px;align-content:start}
-#wrbGrid.arenaMode{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));grid-auto-rows:94px}
-#wrbGrid::-webkit-scrollbar{width:6px}#wrbGrid::-webkit-scrollbar-thumb{background:#ffd24a66;border-radius:3px}
+#wrbSearch::placeholder{color:rgba(155,225,255,0.6)}
+#wrbGrid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));grid-auto-rows:94px;gap:8px;padding:4px 4px 4px 2px;align-content:start}
+#wrbGrid.arenaMode{grid-template-columns:repeat(auto-fill,minmax(144px,1fr));grid-auto-rows:90px}
+#wrbGrid::-webkit-scrollbar{width:4px}#wrbGrid::-webkit-scrollbar-thumb{background:rgba(120,230,255,0.55);border-radius:2px}
 
-/* Riveted Steel Card Tiles (Matching Image 1) */
-.wrbTile{position:relative;height:100%;border-radius:6px;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 35%,#22365c,#090f1d);border:3px solid #29a8ff;box-shadow:inset 0 0 0 2px #091324,0 4px 10px #000a;transition:transform .1s,border-color .12s,box-shadow .12s;display:flex;flex-direction:column;justify-content:flex-end}
-.wrbTile:hover{transform:translateY(-2px);border-color:#fff}
-.wrbTile.tGold{border-color:#f4b932;box-shadow:inset 0 0 0 2px #5c3800,0 4px 12px #000b}
-.wrbTile.tBronze{border-color:#b87333;box-shadow:inset 0 0 0 2px #3b200a,0 4px 10px #000a}
-.wrbTile.sel{border-color:#48ef7a!important;box-shadow:inset 0 0 0 2px #0e4a1f,0 0 18px rgba(72,239,122,0.8)!important}
-.wrbTile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.wrbTile::before,.wrbTile::after{content:"";position:absolute;left:3px;right:3px;height:4px;background:radial-gradient(circle,#fff9 1.5px,transparent 2px) left center/6px 4px no-repeat,radial-gradient(circle,#fff9 1.5px,transparent 2px) right center/6px 4px no-repeat;z-index:2;pointer-events:none}
-.wrbTile::before{top:3px}.wrbTile::after{bottom:3px}
-.wrbTileNm{position:relative;z-index:2;background:linear-gradient(180deg,transparent,rgba(4,8,16,0.92) 45%);padding:12px 4px 4px;font-size:10px;font-weight:700;letter-spacing:0.6px;color:#fff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
-.wrbTileBadge{position:absolute;top:4px;right:4px;z-index:3;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:#48ef7a;color:#031c09;letter-spacing:0.5px}
-.wrbTileBadge.opp{background:#25b7ff;color:#021828}
+/* Holographic Light-Projection Robot & Map Tiles (Corner Wireframe Brackets + Holo Scanlines) */
+.wrbTile{position:relative;height:100%;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 42%,rgba(80,210,255,0.12),rgba(4,16,34,0.18));border:1px solid rgba(116,226,255,0.38);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:transform .1s,border-color .12s,box-shadow .12s;display:flex;flex-direction:column;justify-content:flex-end}
+.wrbTile:hover{transform:translateY(-2px);border-color:#b8f7ff;background:radial-gradient(circle at 50% 42%,rgba(110,230,255,0.22),rgba(6,24,48,0.28))}
+.wrbTile.tGold{border-color:rgba(140,240,255,0.72)}
+.wrbTile.tBronze{border-color:rgba(255,155,85,0.55)}
+.wrbTile.sel{border:1.5px solid #9cf9ff!important;background:radial-gradient(circle at 50% 45%,rgba(115,240,255,0.26),rgba(8,36,68,0.34))!important;box-shadow:inset 0 0 18px rgba(105,235,255,0.45)!important}
+.wrbTile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0.86;filter:saturate(0.88) contrast(1.12)}
+.wrbTile::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,#8cf2ff 0 8px,transparent 8px) top left/100% 1.5px no-repeat,linear-gradient(270deg,#8cf2ff 0 8px,transparent 8px) bottom right/100% 1.5px no-repeat}
+.wrbTile::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(180deg,rgba(130,235,255,0.11) 0 1px,transparent 1px 3px)}
+.wrbTileNm{position:relative;z-index:3;background:linear-gradient(180deg,transparent,rgba(3,14,28,0.70));padding:10px 4px 3px;font-size:10px;font-weight:700;letter-spacing:0.9px;color:#dffaff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 8px rgba(95,220,255,0.85),0 1px 2px #000}
+.wrbTileBadge{position:absolute;top:4px;right:4px;z-index:4;font-size:8px;font-weight:700;padding:1px 6px;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);background:rgba(95,235,255,0.85);color:#021826;letter-spacing:0.7px}
+.wrbTileBadge.opp{background:rgba(255,140,70,0.92);color:#1d0800}
 
-#wrbMenuFoot{display:flex;flex-direction:column;gap:5px;border-top:1px solid rgba(255,255,255,0.12);padding-top:6px}
-#wrbStatusRow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;flex-wrap:wrap}
-#wrbActionRow{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
-#start.go{min-width:158px!important;font-size:28px!important;letter-spacing:3.5px;font-weight:700;padding:5px 24px!important;background:linear-gradient(180deg,#48ef7a,#18ad46 65%,#0c6d2a);color:#021b08!important;border:2px solid #b8ffd0!important;border-radius:7px;box-shadow:0 0 24px rgba(34,218,90,0.65),inset 0 1px 0 #fffc;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
-#start.go:hover{background:linear-gradient(180deg,#7dff9f,#26da5c);box-shadow:0 0 32px rgba(72,255,120,0.9)}
-.wrbSndBtn,.wrbDanceBtn,.wrbAndBtn{font:inherit;font-size:11px;font-weight:700;letter-spacing:1px;padding:7px 11px;border-radius:6px;cursor:pointer;white-space:nowrap;text-transform:uppercase}
-.wrbSndBtn{border:1px solid #3cf8;background:#0f2438;color:#7ef7a0}
-.wrbSndBtn.muted{border-color:#f558;background:#31121a;color:#ff8a8a}
-.wrbDanceBtn{border:1px solid #d46aff88;background:#22123c;color:#eebbff}
-.wrbDanceBtn.on{border-color:#ffd24a;background:linear-gradient(90deg,#7a1cff,#ff2e93);color:#fff}
-.wrbAndBtn{border:1px solid #3ddc8499;background:linear-gradient(180deg,#0f3524,#081d14);color:#6effb0}
+#wrbMenuFoot{display:flex;flex-direction:column;gap:5px;border-top:1px solid rgba(114,224,255,0.28);padding-top:6px}
+#wrbStatusRow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;flex-wrap:wrap;text-shadow:0 0 8px rgba(85,210,255,0.55)}
+#wrbActionRow{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#start.go{min-width:154px!important;font-size:27px!important;letter-spacing:4px;font-weight:700;padding:4px 24px!important;background:linear-gradient(180deg,rgba(90,230,255,0.22),rgba(18,95,145,0.28)),repeating-linear-gradient(180deg,rgba(140,245,255,0.12) 0 1px,transparent 1px 3px)!important;color:#e6fbff!important;border:1.5px solid #96f6ff!important;text-shadow:0 0 14px rgba(120,240,255,0.95)!important;box-shadow:0 0 22px rgba(70,210,255,0.42),inset 0 0 14px rgba(120,240,255,0.25)!important;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+#start.go:hover{background:linear-gradient(180deg,rgba(120,245,255,0.38),rgba(30,130,195,0.42))!important;box-shadow:0 0 32px rgba(120,245,255,0.75)!important;color:#fff!important}
+.wrbSndBtn,.wrbDanceBtn,.wrbAndBtn{font:inherit;font-size:10px;font-weight:700;letter-spacing:1.1px;padding:6px 11px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);cursor:pointer;white-space:nowrap;text-transform:uppercase;background:rgba(8,28,52,0.26);border:1px solid rgba(118,226,255,0.55);color:#bdf3ff;text-shadow:0 0 8px rgba(90,215,255,0.6)}
+.wrbSndBtn.muted{border-color:rgba(255,135,75,0.72);color:#ffb088}
+.wrbDanceBtn.on{border-color:#98f8ff;background:rgba(65,195,255,0.28);color:#fff}
+.wrbAndBtn{border-color:rgba(110,245,210,0.65);color:#9efde2}
 
-/* ---- FUTURISTIC HOLOGRAPHIC SCI-FI HUD (MATCHING REFERENCE GAMEPLAY HUD) ---- */
-.bar{position:absolute;top:8px!important;width:41%!important;display:flex!important;align-items:center;gap:9px;padding:5px 14px 6px!important;border:1px solid rgba(114,220,255,0.58)!important;border-bottom:2px solid #5ee2ff!important;border-radius:3px;background:linear-gradient(180deg,rgba(8,22,42,0.72),rgba(4,12,24,0.62)),repeating-linear-gradient(180deg,rgba(120,225,255,0.04) 0 1px,transparent 1px 3px)!important;backdrop-filter:blur(6px);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,8px 100%)!important;box-shadow:0 0 20px rgba(45,175,255,0.22),inset 0 0 14px rgba(80,205,255,0.09)!important}
-#bA{left:1.2%!important;right:auto}#bB{right:1.2%!important;left:auto;flex-direction:row-reverse;text-align:right;border-color:rgba(255,135,70,0.62)!important;border-bottom-color:#ff7b3b!important;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,16px 100%)!important;box-shadow:0 0 20px rgba(255,115,50,0.20),inset 0 0 14px rgba(255,130,65,0.08)!important}
-.bar.me{border-color:#7df6ff!important;box-shadow:0 0 22px rgba(90,235,255,0.42),inset 0 0 16px rgba(100,235,255,0.14)!important}
-.hudPortWrap{width:54px;height:54px;min-width:54px;border-radius:6px;padding:2px;background:linear-gradient(155deg,rgba(125,230,255,0.72),rgba(18,52,86,0.55) 55%,rgba(125,230,255,0.48));clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);box-shadow:0 0 14px rgba(85,215,255,0.42);overflow:hidden;position:relative}
-#bB .hudPortWrap{background:linear-gradient(155deg,rgba(255,155,90,0.75),rgba(70,28,14,0.6) 55%,rgba(255,155,90,0.45));box-shadow:0 0 14px rgba(255,125,65,0.38)}
-.bar.me .hudPortWrap{background:linear-gradient(155deg,#a8f6ff,#1c709e 58%,#7df6ff);box-shadow:0 0 18px rgba(105,240,255,0.68)}
-.hudPortWrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(145,235,255,0.14) 0 1px,transparent 1px 3px);mix-blend-mode:screen}
-.hudPortCv{width:100%;height:100%;border-radius:4px;display:block;object-fit:cover;background:radial-gradient(circle at 50% 35%,#132a46,#060f1c)}
+/* ---- PURE HOLOGRAPHIC COMBAT HUD (TRANSPARENT VECTOR WIREFRAMES — ZERO SOLID BARS/CARDS!) ---- */
+.bar{position:absolute;top:8px!important;width:40%!important;display:flex!important;align-items:center;gap:9px;padding:3px 6px!important;border:0!important;border-radius:0!important;background:transparent!important;backdrop-filter:none!important;clip-path:none!important;box-shadow:none!important}
+#bA{left:1.4%!important;right:auto}#bB{right:1.4%!important;left:auto;flex-direction:row-reverse;text-align:right}
+.bar.me{border:0!important;box-shadow:none!important}
+.hudPortWrap{width:54px;height:62px;min-width:54px;border-radius:6px;padding:1.5px;background:transparent!important;border:1px solid rgba(118,230,255,0.75);box-shadow:0 0 12px rgba(85,215,255,0.35),inset 0 -10px 16px rgba(100,230,255,0.35);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);overflow:hidden;position:relative}
+#bB .hudPortWrap{border-color:rgba(255,140,75,0.78);box-shadow:0 0 12px rgba(255,125,65,0.32),inset 0 -10px 16px rgba(255,135,70,0.32)}
+.bar.me .hudPortWrap{border-color:#9cf8ff;box-shadow:0 0 16px rgba(110,240,255,0.6),inset 0 -12px 18px rgba(115,242,255,0.45)}
+.hudPortWrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(145,240,255,0.20) 0 1px,transparent 1px 3px);mix-blend-mode:screen}
+.hudPortCv{width:100%;height:100%;display:block;object-fit:cover;background:transparent!important;opacity:0.86;filter:saturate(0.75) contrast(1.18) brightness(1.16) drop-shadow(0 0 6px rgba(95,220,255,0.65))}
 .hudBarsCol{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.nm{font-size:18px!important;letter-spacing:2px!important;line-height:1!important;color:#dff8ff;text-shadow:0 0 10px rgba(95,215,255,0.65),0 2px 4px #000;display:flex;justify-content:space-between;align-items:center}
-#bB .nm{flex-direction:row-reverse;color:#ffe7d8;text-shadow:0 0 10px rgba(255,130,70,0.55),0 2px 4px #000}
-.tag{font-size:9px!important;color:#8ef7ff!important;font-family:'Chakra Petch',sans-serif;letter-spacing:1.4px;text-shadow:0 0 8px rgba(110,235,255,0.8)}
+.nm{font-size:17px!important;letter-spacing:2.2px!important;line-height:1!important;color:#dff9ff;text-shadow:0 0 12px rgba(95,225,255,0.85),0 1px 3px #000;display:flex;justify-content:space-between;align-items:center}
+#bB .nm{flex-direction:row-reverse;color:#ffe7d8;text-shadow:0 0 12px rgba(255,130,70,0.80),0 1px 3px #000}
+.tag{font-size:9px!important;color:#9ef8ff!important;font-family:'Chakra Petch',sans-serif;letter-spacing:1.6px;text-shadow:0 0 8px rgba(110,235,255,0.9)}
 #bB .tag{color:#ff9e68!important}
-.tr{height:13px!important;margin-top:0!important;background:rgba(4,14,26,0.72)!important;background-image:repeating-linear-gradient(-58deg,rgba(120,225,255,0.10) 0 4px,transparent 4px 8px)!important;border:1px solid rgba(114,220,255,0.62)!important;border-radius:2px;transform:skewX(-20deg);position:relative;overflow:hidden;box-shadow:inset 0 0 8px rgba(60,185,255,0.22)}
-#bB .tr{border-color:rgba(255,140,78,0.62)!important;background-image:repeating-linear-gradient(58deg,rgba(255,140,78,0.10) 0 4px,transparent 4px 8px)!important}
-.tr .f{height:100%;background:linear-gradient(90deg,#1a98ff 0%,#52eeff 60%,#c6ffff 100%)!important;box-shadow:0 0 12px rgba(85,235,255,0.72)}
-#bB .tr .f{background:linear-gradient(90deg,#ffb664 0%,#ff6933 55%,#c42818 100%)!important;box-shadow:0 0 12px rgba(255,115,60,0.68)}
-.tr.lowHp .f{background:linear-gradient(90deg,#ff2e4d 0%,#ff7854 70%,#ffd4a8 100%)!important;box-shadow:0 0 14px rgba(255,55,75,0.85)}
-.tr.sp{order:2;height:7px!important;border-color:rgba(115,225,255,0.58)!important}
-.tr.sp .f{background:linear-gradient(90deg,#1968ff 0%,#58d8ff 65%,#dffbff 100%)!important;box-shadow:0 0 9px rgba(90,215,255,0.6)}
-.tr.s.stBar{order:3;height:3px!important;opacity:0.9;border-color:rgba(180,242,255,0.38)!important}
-.tr.s.stBar .f{background:linear-gradient(90deg,#ffe074,#ffffff)!important}
-.hudMetaRow{order:4;display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:1px;font-size:10px;color:#b8ecff;letter-spacing:0.6px}
-#bB .hudMetaRow{flex-direction:row-reverse;color:#ffd8c2}
-.hudAbPill{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:2px;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);background:linear-gradient(90deg,rgba(25,130,220,0.42),rgba(10,36,68,0.72));border:1px solid rgba(114,222,255,0.65);color:#b2f5ff;font-size:9px;font-weight:700;letter-spacing:0.9px;text-transform:uppercase}
-#bB .hudAbPill{background:linear-gradient(90deg,rgba(190,68,20,0.45),rgba(52,18,12,0.72));border-color:rgba(255,140,70,0.72);color:#ffd2b0}
-.hudAbPill.lit{border-color:#98ffff;background:linear-gradient(90deg,rgba(38,185,255,0.68),rgba(20,95,155,0.78));color:#ffffff;box-shadow:0 0 10px rgba(105,235,255,0.55)}
-#mid{top:6px!important;min-width:118px;background:linear-gradient(180deg,rgba(14,34,62,0.78) 0%,rgba(6,16,32,0.66) 75%,rgba(4,10,20,0.52) 100%)!important;border:1px solid rgba(118,225,255,0.65);border-top:0;border-bottom:2px solid #66e4ff!important;border-radius:0 0 6px 6px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,12px 100%);padding:2px 18px 6px!important;font-size:28px!important;color:#c8f4ff!important;text-shadow:0 0 14px rgba(105,230,255,0.85),0 2px 6px #000!important;letter-spacing:2.4px;box-shadow:0 4px 22px rgba(55,195,255,0.28)!important;display:flex;flex-direction:column;align-items:center;pointer-events:auto!important;z-index:6;backdrop-filter:blur(6px)}
-#mid small{font-family:'Chakra Petch',sans-serif;font-size:9px!important;letter-spacing:1.4px;color:#8ee8ff;opacity:0.95!important}
-#pauseBtn{margin-top:2px;padding:1px 11px;font-family:'Chakra Petch',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#c8f6ff;background:rgba(28,96,152,0.34);border:1px solid rgba(116,222,255,0.62);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);cursor:pointer;line-height:1.25}
-#pauseBtn:hover{background:rgba(82,215,255,0.38);border-color:#ffffff;color:#fff}
+.hudHpNum{font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:#aef6ff;text-shadow:0 0 10px rgba(100,228,255,0.88)}
+#bB .hudHpNum{color:#ffb98e;text-shadow:0 0 10px rgba(255,135,70,0.82)}
+/* Translucent Vector Wireframe Meters (matching bottom race HUD gauges!) */
+.tr{height:12px!important;margin-top:0!important;background:transparent!important;background-image:none!important;border:1px solid rgba(118,228,255,0.72)!important;border-radius:1px!important;transform:skewX(-28deg);position:relative;overflow:hidden;box-shadow:0 0 10px rgba(70,200,255,0.22)!important;padding:1.5px}
+#bB .tr{border-color:rgba(255,142,78,0.72)!important;box-shadow:0 0 10px rgba(255,120,60,0.20)!important;transform:skewX(28deg)}
+.tr .f{height:100%;background:repeating-linear-gradient(90deg,rgba(125,245,255,0.90) 0 4px,rgba(75,195,255,0.18) 4px 7px)!important;box-shadow:0 0 10px rgba(100,235,255,0.65)!important}
+#bB .tr .f{background:repeating-linear-gradient(90deg,rgba(255,150,78,0.92) 0 4px,rgba(255,95,45,0.18) 4px 7px)!important;box-shadow:0 0 10px rgba(255,125,65,0.65)!important}
+.tr.lowHp .f{background:repeating-linear-gradient(90deg,rgba(255,65,90,0.95) 0 4px,rgba(255,40,70,0.20) 4px 7px)!important;box-shadow:0 0 12px rgba(255,55,75,0.9)!important}
+.tr.sp{order:2;height:7px!important;border-color:rgba(115,225,255,0.62)!important;padding:1px}
+.tr.sp .f{background:repeating-linear-gradient(90deg,rgba(90,210,255,0.88) 0 3px,rgba(55,155,255,0.16) 3px 6px)!important;box-shadow:none!important}
+.tr.s.stBar{order:3;height:3px!important;opacity:0.9;border:0!important;border-bottom:1px solid rgba(180,242,255,0.45)!important;padding:0}
+.tr.s.stBar .f{background:rgba(215,250,255,0.82)!important}
+.hudMetaRow{order:4;display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;font-size:10px;color:#b8f0ff;letter-spacing:0.8px;text-shadow:0 0 8px rgba(85,215,255,0.7)}
+#bB .hudMetaRow{flex-direction:row-reverse;color:#ffd2b6;text-shadow:0 0 8px rgba(255,130,70,0.65)}
+/* Holographic Glitch Scanline Tag (matching SYSTEM MALFUNCTION / Kestar Bool) */
+.hudAbPill{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border:0;border-left:2px solid #88f2ff;background:repeating-linear-gradient(180deg,rgba(65,195,255,0.34) 0 1px,rgba(15,65,115,0.18) 1px 3px);color:#e6fbff;font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;text-shadow:0 0 8px rgba(105,230,255,0.9)}
+#bB .hudAbPill{border-left:0;border-right:2px solid #ff8c4a;background:repeating-linear-gradient(180deg,rgba(255,120,55,0.34) 0 1px,rgba(95,28,10,0.18) 1px 3px);color:#ffe4d2;text-shadow:0 0 8px rgba(255,130,70,0.9)}
+.hudAbPill.lit{box-shadow:0 0 12px rgba(110,238,255,0.65);color:#ffffff}
 
-/* ---- FUTURISTIC HOLOGRAPHIC COMBAT CONTROLS & ACTION DOCK ---- */
-#sw,#hudUtilBox .cb{background:linear-gradient(180deg,rgba(10,26,48,0.72),rgba(5,14,28,0.66))!important;border:1px solid rgba(112,220,255,0.62)!important;color:#b8f0ff!important;font-family:'Chakra Petch',sans-serif!important;font-weight:700;letter-spacing:0.9px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);border-radius:2px!important;backdrop-filter:blur(5px);box-shadow:0 0 12px rgba(60,190,255,0.20),inset 0 0 8px rgba(100,220,255,0.10);text-shadow:0 0 6px rgba(100,220,255,0.45)}
-#sw:hover,#hudUtilBox .cb:hover{border-color:#ffffff!important;background:rgba(28,88,140,0.68)!important;color:#fff!important}
-#sw{top:96px!important;left:16px!important;bottom:auto!important;transform:none!important;font-size:11px!important;padding:4px 12px!important}
+/* Top Center Horizon Compass + Floating Holo Clock (00:29.12 aesthetic) */
+#mid{top:6px!important;min-width:136px;background:transparent!important;border:0!important;clip-path:none!important;padding:2px 16px 4px!important;font-size:28px!important;color:#d6f7ff!important;text-shadow:0 0 14px rgba(105,232,255,0.95),0 0 26px rgba(55,180,255,0.55)!important;letter-spacing:2.8px;box-shadow:none!important;backdrop-filter:none!important;display:flex;flex-direction:column;align-items:center;pointer-events:auto!important;z-index:6;font-variant-numeric:tabular-nums}
+#mid::before,#mid::after{content:"";position:absolute;top:15px;width:72px;height:8px;pointer-events:none;border-top:1px solid rgba(125,232,255,0.68);background:repeating-linear-gradient(90deg,rgba(125,232,255,0.75) 0 1px,transparent 1px 14px) top/100% 4px no-repeat}
+#mid::before{right:100%}#mid::after{left:100%}
+#mid small{font-family:'Chakra Petch',sans-serif;font-size:9px!important;letter-spacing:1.6px;color:#9cf4ff;opacity:0.95!important;text-shadow:0 0 8px rgba(95,220,255,0.7)}
+#pauseBtn{margin-top:2px;padding:0px 10px;font-family:'Chakra Petch',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:#bdf5ff;background:transparent;border:0;border-bottom:1px solid rgba(118,228,255,0.6);cursor:pointer;line-height:1.25;text-shadow:0 0 8px rgba(95,220,255,0.75)}
+#pauseBtn:hover{color:#fff;border-bottom-color:#fff}
+
+/* ---- FLOATING HOLOGRAPHIC COMMAND PROMPTS & WIREFRAME KEYCAPS ---- */
+#sw,#hudUtilBox .cb{background:repeating-linear-gradient(180deg,rgba(90,215,255,0.06) 0 1px,transparent 1px 3px)!important;border:0!important;border-left:1.5px solid rgba(120,232,255,0.72)!important;border-bottom:1px solid rgba(120,232,255,0.42)!important;color:#c8f7ff!important;font-family:'Chakra Petch',sans-serif!important;font-weight:700;letter-spacing:1.1px;clip-path:none!important;border-radius:0!important;backdrop-filter:none!important;box-shadow:none!important;text-shadow:0 0 10px rgba(95,225,255,0.8)!important}
+#sw:hover,#hudUtilBox .cb:hover{border-left-color:#fff!important;border-bottom-color:#fff!important;color:#fff!important;background:rgba(80,210,255,0.16)!important}
+#sw{top:96px!important;left:16px!important;bottom:auto!important;transform:none!important;font-size:10px!important;padding:3px 10px!important}
 #hudUtilBox{top:96px!important;right:16px!important;bottom:auto!important;gap:4px!important}
-#ctrl,#help{bottom:54px!important;left:12px!important;font-size:10px!important;line-height:1.3!important;background:linear-gradient(160deg,rgba(6,16,32,0.66),rgba(4,10,22,0.52))!important;border:1px solid rgba(110,218,255,0.45)!important;border-left:2px solid #66e4ff!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);backdrop-filter:blur(6px);padding:6px 10px!important;box-shadow:0 0 18px rgba(45,175,255,0.16);color:#d8f5ff!important}
-#help b{display:inline-block;padding:0px 5px;margin-right:3px;border-radius:3px;background:rgba(16,44,78,0.72);border:1px solid rgba(125,228,255,0.68);color:#98f2ff!important;font-size:9px;letter-spacing:0.6px;box-shadow:0 0 6px rgba(80,210,255,0.28)}
-#wrbActionDock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;z-index:7;pointer-events:auto}
-.wrbActBtn{font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.8px;padding:5px 11px 5px 6px;border-radius:3px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);border:1px solid rgba(118,224,255,0.65);background:linear-gradient(180deg,rgba(12,30,56,0.76),rgba(5,14,28,0.72));backdrop-filter:blur(6px);color:#dcf7ff;cursor:pointer;box-shadow:0 0 14px rgba(55,190,255,0.24),inset 0 0 10px rgba(100,225,255,0.10);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;user-select:none;touch-action:manipulation;transition:transform .08s,background .12s,border-color .12s,box-shadow .12s}
-.wrbActBtn b{background:linear-gradient(180deg,rgba(46,125,195,0.45),rgba(12,42,78,0.75));color:#a8f4ff;padding:2px 6px;border-radius:3px;font-size:10px;border:1px solid rgba(130,232,255,0.78);box-shadow:0 0 8px rgba(85,220,255,0.35);letter-spacing:0.5px}
-.wrbActBtn:hover,.wrbActBtn.act{transform:translateY(-1px) scale(1.03);border-color:#ff9b42;background:linear-gradient(180deg,rgba(210,92,20,0.78),rgba(88,28,8,0.85));color:#fff;box-shadow:0 0 18px rgba(255,135,55,0.62)}
-.wrbActBtn:hover b,.wrbActBtn.act b{border-color:#ffd49e;background:rgba(255,145,50,0.42);color:#fff}
-@media (max-width:960px),(max-height:540px){#wrbActionDock{bottom:6px;gap:4px;transform:translateX(-50%) scale(0.82);transform-origin:bottom center}.wrbActBtn{padding:4px 8px 4px 5px;font-size:10px}}
+#ctrl,#help{bottom:54px!important;left:12px!important;font-size:10px!important;line-height:1.35!important;background:transparent!important;border:0!important;border-left:1.5px solid rgba(120,230,255,0.58)!important;clip-path:none!important;backdrop-filter:none!important;padding:3px 9px!important;box-shadow:none!important;color:#d8f8ff!important;text-shadow:0 0 8px rgba(85,215,255,0.65),0 1px 2px #000}
+#help b{display:inline-block;padding:0px 5px;margin-right:4px;border-radius:4px;background:rgba(190,242,255,0.16);border:1px solid rgba(185,244,255,0.72);color:#eefdff!important;font-size:9px;letter-spacing:0.6px;box-shadow:0 0 8px rgba(105,230,255,0.35);backdrop-filter:blur(3px)}
+/* Floating Keycap Action Prompts matching `[SHIFT] Ramjet Boost (hold)` */
+#wrbActionDock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;z-index:7;pointer-events:auto;background:transparent}
+.wrbActBtn{font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:700;font-style:italic;letter-spacing:0.7px;padding:3px 6px;border:0;border-bottom:1px solid rgba(120,230,255,0.38);background:transparent;color:#e6fbff;cursor:pointer;box-shadow:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;user-select:none;touch-action:manipulation;text-shadow:0 0 10px rgba(95,220,255,0.85),0 1px 3px #000;transition:transform .08s,color .12s,border-color .12s}
+.wrbActBtn b{font-style:normal;background:rgba(210,245,255,0.20);color:#ffffff;padding:3px 7px;border-radius:5px;font-size:10px;border:1px solid rgba(205,248,255,0.82);box-shadow:0 0 12px rgba(110,235,255,0.45),inset 0 0 8px rgba(255,255,255,0.22);backdrop-filter:blur(4px);letter-spacing:0.6px}
+.wrbActBtn:hover,.wrbActBtn.act{transform:translateY(-1px) scale(1.04);border-bottom-color:#ff9b42;color:#ffd7b0;text-shadow:0 0 14px rgba(255,140,60,0.95)}
+.wrbActBtn:hover b,.wrbActBtn.act b{border-color:#ffb870;background:rgba(255,135,55,0.36);box-shadow:0 0 16px rgba(255,135,55,0.75);color:#fff}
+@media (max-width:960px),(max-height:540px){#wrbActionDock{bottom:6px;gap:6px;transform:translateX(-50%) scale(0.82);transform-origin:bottom center}.wrbActBtn{padding:2px 4px;font-size:10px}}
 @media (max-width:680px){#wrbActionDock{bottom:148px;max-width:94vw;flex-wrap:wrap;justify-content:center}}
 
-#pauseModal{position:fixed;inset:0;z-index:22;display:none;align-items:center;justify-content:center;background:rgba(3,9,18,0.80);backdrop-filter:blur(6px)}
-#pauseModal.open{display:flex}
-.wrbPauseCard{width:100%;max-width:340px;background:linear-gradient(170deg,rgba(14,34,62,0.92),rgba(5,12,24,0.95));border:1.5px solid #6ae2ff;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);padding:18px;text-align:center;box-shadow:0 0 36px rgba(60,195,255,0.32)}
-.wrbPauseTitle{font-size:36px;letter-spacing:3px;color:#d6f7ff;text-shadow:0 0 14px rgba(100,225,255,0.75);margin:0 0 10px}
-.wrbPauseCard button{width:100%;margin-top:8px;padding:10px;font:inherit;font-size:15px;font-weight:700;letter-spacing:1.5px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);cursor:pointer;border:1px solid rgba(114,222,255,0.65);background:rgba(16,42,74,0.85);color:#dff8ff;text-transform:uppercase}
-.wrbPauseCard button.prim{background:linear-gradient(90deg,#1ea8ff,#5cf4ff);color:#021824;border-color:#c8ffff}
-#msg{font-size:84px!important;letter-spacing:5px!important;color:#e6fbff!important;-webkit-text-fill-color:#e6fbff!important;-webkit-text-stroke:0!important;font-style:italic;filter:drop-shadow(0 4px 14px rgba(0,0,0,0.94)) drop-shadow(0 0 22px rgba(75,215,255,0.75))!important}
-#msg.wrbIntroMsg{top:auto!important;bottom:84px!important;font-size:clamp(22px,3.6vw,42px)!important;letter-spacing:3px!important;background:linear-gradient(90deg,transparent,rgba(6,22,42,0.84) 28%,rgba(6,22,42,0.84) 72%,transparent);border-top:1px solid rgba(114,222,255,0.45);border-bottom:1px solid rgba(114,222,255,0.45);padding:4px 20px}
-#combo{font-size:50px!important;letter-spacing:3px;color:#b8f7ff!important;-webkit-text-fill-color:#b8f7ff!important;-webkit-text-stroke:0!important;filter:drop-shadow(0 4px 12px #000) drop-shadow(0 0 16px rgba(70,220,255,0.82))}
-#androidModal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(2,5,14,0.88);padding:16px}
-#androidModal.open{display:flex}
-.wrbModalCard{width:100%;max-width:520px;background:linear-gradient(160deg,#111d3a,#070c1a);border:2px solid #ffd24a99;border-radius:12px;padding:18px 20px;box-shadow:0 18px 60px #000e;color:#e8f0ff}
-.wrbModalCard h2{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:2px;margin:0 0 6px;color:#ffd24a}
-.wrbModalCard p,.wrbModalCard li{font-size:13px;line-height:1.45;color:#c7d8fa;margin:4px 0}
-.wrbModalBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.wrbModalBtns button{flex:1;min-width:150px;font:inherit;font-size:14px;font-weight:700;padding:10px 14px;border-radius:7px;cursor:pointer;border:1px solid #ffd24a;background:#1a2b52;color:#fff}
-.wrbModalBtns button.prim{background:linear-gradient(180deg,#3ddc84,#1b9e56);color:#021d0d;border-color:#9dffca}
-.wrbModalBtns button.gold{background:linear-gradient(180deg,#ffd24a,#e67e00);color:#1a0900;border-color:#fff8}
+/* Floating Holographic Damage & Callout Popups (matching `9 Kestar Bool |||ı|||`) */
+.pop{font-family:'Chakra Petch',sans-serif!important;font-size:15px!important;font-style:italic;font-weight:700;letter-spacing:1.2px;padding:2px 9px;color:#e6fbff!important;background:repeating-linear-gradient(180deg,rgba(75,205,255,0.24) 0 1px,rgba(8,28,52,0.14) 1px 3px);border-left:2px solid #8cf2ff;text-shadow:0 0 10px rgba(105,235,255,0.95),0 1px 2px #000!important;-webkit-text-stroke:0!important;white-space:nowrap}
+.pop.c{font-size:19px!important;border-left-color:#ff7e3e;color:#ffe6d2!important;background:repeating-linear-gradient(180deg,rgba(255,115,50,0.30) 0 1px,rgba(55,16,6,0.16) 1px 3px);text-shadow:0 0 14px rgba(255,130,65,0.95),0 1px 2px #000!important}
 
-/* ---- FUTURISTIC HOLOGRAPHIC MOBILE CONTROLLERS (D-PAD RETICLE & THRUSTER ORBS) ---- */
+#pauseModal{position:fixed;inset:0;z-index:22;display:none;align-items:center;justify-content:center;background:rgba(2,10,22,0.68);backdrop-filter:blur(5px)}
+#pauseModal.open{display:flex}
+.wrbPauseCard{width:100%;max-width:340px;background:repeating-linear-gradient(180deg,rgba(85,215,255,0.06) 0 1px,rgba(6,20,40,0.62) 1px 4px);border:1px solid rgba(118,228,255,0.75);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);padding:18px;text-align:center;box-shadow:0 0 36px rgba(65,205,255,0.32)}
+.wrbPauseTitle{font-size:36px;letter-spacing:3px;color:#dcf8ff;text-shadow:0 0 16px rgba(105,232,255,0.9);margin:0 0 10px}
+.wrbPauseCard button{width:100%;margin-top:8px;padding:10px;font:inherit;font-size:15px;font-weight:700;letter-spacing:1.6px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);cursor:pointer;border:1px solid rgba(118,228,255,0.65);background:rgba(16,52,88,0.38);color:#dff8ff;text-transform:uppercase}
+.wrbPauseCard button.prim{background:rgba(65,205,255,0.34);color:#ffffff;border-color:#a8f7ff;box-shadow:0 0 16px rgba(90,225,255,0.45)}
+#msg{font-size:84px!important;letter-spacing:6px!important;color:#e6fbff!important;-webkit-text-fill-color:#e6fbff!important;-webkit-text-stroke:0!important;font-style:italic;filter:drop-shadow(0 4px 14px rgba(0,0,0,0.9)) drop-shadow(0 0 24px rgba(85,225,255,0.85))!important}
+#msg.wrbIntroMsg{top:auto!important;bottom:84px!important;font-size:clamp(22px,3.6vw,42px)!important;letter-spacing:3px!important;background:repeating-linear-gradient(180deg,rgba(80,210,255,0.12) 0 1px,rgba(4,16,32,0.42) 1px 3px);border-top:1px solid rgba(118,228,255,0.55);border-bottom:1px solid rgba(118,228,255,0.55);padding:4px 20px}
+#combo{font-size:50px!important;letter-spacing:3px;color:#b8f7ff!important;-webkit-text-fill-color:#b8f7ff!important;-webkit-text-stroke:0!important;filter:drop-shadow(0 4px 12px #000) drop-shadow(0 0 18px rgba(80,225,255,0.9))}
+#androidModal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(2,10,22,0.72);backdrop-filter:blur(5px);padding:16px}
+#androidModal.open{display:flex}
+.wrbModalCard{width:100%;max-width:520px;background:repeating-linear-gradient(180deg,rgba(85,215,255,0.05) 0 1px,rgba(6,20,40,0.78) 1px 4px);border:1px solid rgba(120,230,255,0.75);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);padding:18px 20px;box-shadow:0 0 40px rgba(60,195,255,0.3);color:#dff7ff}
+.wrbModalCard h2{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:2px;margin:0 0 6px;color:#9cf6ff;text-shadow:0 0 12px rgba(95,220,255,0.8)}
+.wrbModalCard p,.wrbModalCard li{font-size:13px;line-height:1.45;color:#c7ecff;margin:4px 0}
+.wrbModalBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wrbModalBtns button{flex:1;min-width:150px;font:inherit;font-size:13px;font-weight:700;padding:10px 14px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);cursor:pointer;border:1px solid rgba(120,230,255,0.7);background:rgba(16,52,88,0.38);color:#e6fbff}
+.wrbModalBtns button.prim{background:rgba(65,205,255,0.36);color:#fff;border-color:#a8f7ff}
+.wrbModalBtns button.gold{background:rgba(255,140,65,0.34);color:#ffe8d6;border-color:#ff9e60}
+
+/* ---- PURE HOLOGRAPHIC MOBILE CONTROLLERS (RADIAL QUADRANT RETICLE + WIREFRAME THRUSTER GLYPHS) ---- */
 #touchHud{position:fixed;inset:0;pointer-events:none;z-index:4;display:none}
 #touchHud.on{display:block}
 #joyWrap{position:absolute;left:max(18px,env(safe-area-inset-left,18px));bottom:max(16px,env(safe-area-inset-bottom,16px));width:136px;height:136px;pointer-events:auto;touch-action:none}
-#joyBase{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(90,215,255,0.06) 24%,rgba(12,48,84,0.42) 66%,rgba(105,225,255,0.22) 100%),linear-gradient(0deg,transparent 48.5%,rgba(125,230,255,0.26) 49.5%,rgba(125,230,255,0.26) 50.5%,transparent 51.5%),linear-gradient(90deg,transparent 48.5%,rgba(125,230,255,0.26) 49.5%,rgba(125,230,255,0.26) 50.5%,transparent 51.5%);border:1.5px solid rgba(124,228,255,0.72);box-shadow:0 0 22px rgba(55,195,255,0.30),inset 0 0 22px rgba(95,215,255,0.22);backdrop-filter:blur(4px)}
-#joyBase::after{content:"";position:absolute;inset:10px;border-radius:50%;border:1px dashed rgba(130,230,255,0.45);pointer-events:none}
-.dpadArr{position:absolute;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#9ef2ff;font-size:15px;font-weight:700;text-shadow:0 0 8px rgba(100,225,255,0.9);pointer-events:none}
-.dpadArr.up{top:7px;left:50%;transform:translateX(-50%)}.dpadArr.dn{bottom:7px;left:50%;transform:translateX(-50%)}
-.dpadArr.lt{left:7px;top:50%;transform:translateY(-50%)}.dpadArr.rt{right:7px;top:50%;transform:translateY(-50%)}
-#joyKnob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:radial-gradient(circle at 38% 34%,rgba(235,252,255,0.92),rgba(82,212,255,0.62) 55%,rgba(10,40,75,0.78));border:2px solid #b6f5ff;box-shadow:0 0 18px rgba(90,225,255,0.75),inset 0 0 8px #fff;transition:transform .04s}
+#joyBase{position:absolute;inset:0;border-radius:50%;background:transparent!important;border:0!important;box-shadow:none!important}
+#joyBase svg{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 0 8px rgba(95,225,255,0.55))}
+.dpadArr{display:none!important}
+#joyKnob{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:radial-gradient(circle,rgba(235,252,255,0.88) 0 4px,rgba(120,235,255,0.22) 6px,transparent 14px);border:1.5px solid rgba(195,248,255,0.92);box-shadow:0 0 14px rgba(105,232,255,0.9),inset 0 0 8px rgba(130,240,255,0.45);transition:transform .04s}
 
 #touchBtns{position:absolute;right:max(16px,env(safe-area-inset-right,16px));bottom:max(12px,env(safe-area-inset-bottom,12px));width:214px;height:178px;pointer-events:auto;touch-action:none}
-.tbtn{position:absolute;width:62px;height:62px;border-radius:16px;color:#e6fbff;border:1.5px solid rgba(124,228,255,0.78);box-shadow:0 0 18px rgba(60,195,255,0.32),inset 0 0 14px rgba(120,230,255,0.20);backdrop-filter:blur(5px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;touch-action:none;padding:0;overflow:hidden}
-.tbtn::before{content:"";position:absolute;inset:3px;border-radius:12px;border:1px dashed rgba(210,248,255,0.32);background:repeating-linear-gradient(180deg,rgba(140,235,255,0.08) 0 1px,transparent 1px 3px);pointer-events:none}
-.tbtn svg{width:26px;height:26px;fill:#e8fbff;filter:drop-shadow(0 0 6px rgba(100,225,255,0.85));pointer-events:none}
-.tbtn span{font-family:'Chakra Petch',sans-serif;font-size:8px;font-weight:700;letter-spacing:0.8px;line-height:1;margin-top:2px;color:#c8f6ff;text-shadow:0 0 5px rgba(95,215,255,0.7);pointer-events:none}
-.tbtn:active,.tbtn.act{transform:scale(0.90);filter:brightness(1.38);border-color:#fff;box-shadow:0 0 24px rgba(120,240,255,0.88)}
-.tbtn.orbRed{right:4px;top:16px;width:64px;height:64px;background:radial-gradient(circle at 32% 28%,rgba(255,130,85,0.45),rgba(110,24,14,0.76));border-color:#ff7e4f;box-shadow:0 0 18px rgba(255,105,60,0.42),inset 0 0 14px rgba(255,140,90,0.22)}
-.tbtn.orbGold{right:76px;top:58px;width:62px;height:62px;background:radial-gradient(circle at 32% 28%,rgba(120,235,255,0.44),rgba(12,56,96,0.78));border-color:#7cecff;box-shadow:0 0 18px rgba(95,225,255,0.42),inset 0 0 14px rgba(135,240,255,0.24)}
-.tbtn.orbGreen{right:14px;bottom:4px;width:62px;height:62px;background:radial-gradient(circle at 32% 28%,rgba(88,255,210,0.42),rgba(10,68,62,0.78));border-color:#5cf7cb;box-shadow:0 0 18px rgba(80,245,200,0.38),inset 0 0 14px rgba(110,255,220,0.22)}
-.tbtn.orbKick{right:150px;bottom:4px;width:52px;height:52px;border-radius:14px;background:radial-gradient(circle at 32% 28%,rgba(90,195,255,0.42),rgba(12,44,88,0.78));border-color:#68c4ff}
-.tbtn.orbSp{right:78px;top:-2px;width:52px;height:52px;border-radius:14px;background:radial-gradient(circle at 32% 28%,rgba(255,220,105,0.46),rgba(58,34,110,0.80));border-color:#ffd86b}
-.tbtn.orbDodge{right:150px;top:48px;width:46px;height:46px;border-radius:12px;background:radial-gradient(circle at 32% 28%,rgba(175,235,255,0.34),rgba(14,38,68,0.74));border-color:rgba(155,232,255,0.78)}
-.tbtn.orbGrab{right:148px;top:-4px;width:48px;height:48px;border-radius:13px;background:radial-gradient(circle at 32% 28%,rgba(255,175,90,0.48),rgba(115,44,12,0.80));border-color:#ffaa54}
-.tbtn.orbSp.ready{box-shadow:0 0 26px rgba(255,218,100,0.92),inset 0 0 14px rgba(255,240,175,0.65);border-color:#fff4b8}
+.tbtn{position:absolute;width:62px;height:62px;border-radius:0!important;background:repeating-linear-gradient(180deg,rgba(115,232,255,0.16) 0 2px,rgba(10,36,68,0.06) 2px 4px)!important;color:#e6fbff;border:1px solid rgba(128,236,255,0.72)!important;clip-path:polygon(25% 4%,75% 4%,96% 25%,96% 75%,75% 96%,25% 96%,4% 75%,4% 25%);box-shadow:none!important;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;touch-action:none;padding:0;filter:drop-shadow(0 0 6px rgba(90,220,255,0.55))}
+.tbtn svg{width:25px;height:25px;fill:#bdf6ff;filter:drop-shadow(0 0 6px rgba(110,235,255,0.95));pointer-events:none}
+.tbtn span{font-family:'Chakra Petch',sans-serif;font-size:8px;font-weight:700;letter-spacing:0.9px;line-height:1;margin-top:2px;color:#dffaff;text-shadow:0 0 6px rgba(105,232,255,0.9);pointer-events:none}
+.tbtn:active,.tbtn.act{transform:scale(0.90);filter:brightness(1.45) drop-shadow(0 0 14px rgba(135,245,255,0.95));background:rgba(110,235,255,0.34)!important;border-color:#ffffff!important}
+.tbtn.orbRed{right:4px;top:16px;width:64px;height:64px;background:repeating-linear-gradient(180deg,rgba(255,125,70,0.22) 0 2px,rgba(60,18,8,0.08) 2px 4px)!important;border-color:rgba(255,145,88,0.85)!important;filter:drop-shadow(0 0 7px rgba(255,120,65,0.65))}
+.tbtn.orbRed svg{fill:#ffbc98}
+.tbtn.orbGold{right:76px;top:58px;width:62px;height:62px;border-color:rgba(135,242,255,0.88)!important}
+.tbtn.orbGreen{right:14px;bottom:4px;width:62px;height:62px;background:repeating-linear-gradient(180deg,rgba(95,250,210,0.18) 0 2px,rgba(8,52,48,0.08) 2px 4px)!important;border-color:rgba(105,250,215,0.82)!important}
+.tbtn.orbGreen svg{fill:#a8ffe6}
+.tbtn.orbKick{right:150px;bottom:4px;width:52px;height:52px}
+.tbtn.orbSp{right:78px;top:-2px;width:52px;height:52px;background:repeating-linear-gradient(180deg,rgba(255,215,95,0.20) 0 2px,rgba(48,32,8,0.08) 2px 4px)!important;border-color:rgba(255,222,120,0.85)!important}
+.tbtn.orbSp svg{fill:#ffe89c}
+.tbtn.orbDodge{right:150px;top:48px;width:46px;height:46px}
+.tbtn.orbGrab{right:148px;top:-4px;width:48px;height:48px;background:repeating-linear-gradient(180deg,rgba(255,165,85,0.22) 0 2px,rgba(65,24,6,0.08) 2px 4px)!important;border-color:rgba(255,180,100,0.85)!important}
+.tbtn.orbSp.ready{filter:drop-shadow(0 0 14px rgba(255,225,110,0.95));background:rgba(255,220,105,0.30)!important}
 
 @media (max-width:960px),(max-height:540px){
   #menu{padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))!important;gap:8px!important}
   #wrbMenuLeft{flex:0 0 38%}
   #wrbMenuRight{max-width:60%;padding:7px 8px;gap:5px}
   .wrbHeroTitle{font-size:22px}.wrbHeroMeta,#wrbHeroStats{font-size:10px}
-  #wrbHeroBanner{padding:6px 10px}
-  #wrbLoadRow label{font-size:9px;padding:2px 5px}
+  #wrbHeroBanner{padding:5px 9px}
+  #wrbLoadRow label{font-size:9px;padding:2px 6px}
   .wrbTabBtn{font-size:12px;padding:4px 6px}
   #wrbFilterRow select,#wrbSearch{font-size:11px;padding:4px 6px}#wrbSearch{width:118px}
   #wrbGrid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));grid-auto-rows:74px;gap:5px}
@@ -212,22 +231,23 @@ body{font-family:'Chakra Petch','Rajdhani','Bahnschrift Condensed','Segoe UI',sa
   .wrbTileNm{font-size:9px;padding:8px 3px 3px}
   #start.go{min-width:118px!important;font-size:22px!important;padding:4px 16px!important}
   .wrbSndBtn,.wrbDanceBtn,.wrbAndBtn{padding:5px 8px;font-size:10px}
-  .bar{top:6px!important;width:43%!important;padding:4px 8px!important;gap:6px}
-  .hudPortWrap{width:38px;height:38px;min-width:38px;padding:2px}
+  .bar{top:6px!important;width:43%!important;padding:2px 4px!important;gap:6px}
+  .hudPortWrap{width:40px;height:44px;min-width:40px;padding:1.5px}
   #bA{left:6px!important}#bB{right:6px!important}
-  .nm{font-size:13px!important;letter-spacing:1px!important}
+  .nm{font-size:13px!important;letter-spacing:1.2px!important}
   .tr{height:9px!important}.tr.sp{height:5px!important}.tr.s.stBar{height:3px!important}
   .hudMetaRow{font-size:8px}
-  #mid{top:5px!important;min-width:74px;font-size:18px!important;padding:2px 9px 4px!important}
+  #mid{top:5px!important;min-width:80px;font-size:18px!important;padding:2px 10px 4px!important}
+  #mid::before,#mid::after{width:28px;top:11px}
   #mid small{font-size:7px!important}#pauseBtn{font-size:9px;padding:0 7px}
   #msg{font-size:44px!important;top:30%!important}#combo{font-size:28px!important;top:40%!important}
-  #sw{top:72px!important;left:6px!important;bottom:auto!important;transform:none!important;font-size:9px!important;padding:3px 6px!important;border-radius:5px}
+  #sw{top:72px!important;left:6px!important;bottom:auto!important;transform:none!important;font-size:9px!important;padding:2px 6px!important}
   #hudUtilBox{top:72px!important;right:6px!important;bottom:auto!important;flex-direction:row!important;flex-wrap:wrap;justify-content:flex-end;max-width:155px;gap:3px!important}
-  #hudUtilBox .cb{font-size:9px!important;padding:3px 5px!important}
+  #hudUtilBox .cb{font-size:9px!important;padding:2px 5px!important}
   #cbF,#cbT,#cbA{display:none!important}
   #tip{bottom:178px!important;font-size:11px!important}
   #joyWrap{width:116px;height:116px;left:12px;bottom:10px}
-  #joyKnob{width:40px;height:40px;margin:-20px 0 0 -20px}
+  #joyKnob{width:32px;height:32px;margin:-16px 0 0 -16px}
   #touchBtns{width:214px;height:178px;right:10px;bottom:8px;transform:scale(0.84);transform-origin:bottom right}
 }
 @media (max-width:600px) and (orientation:portrait){
@@ -237,7 +257,7 @@ body{font-family:'Chakra Petch','Rajdhani','Bahnschrift Condensed','Segoe UI',sa
 }
 </style></head><body>
 <div id="load"><h1>ROBOT BOXING</h1><div id="lt">Loading models…</div></div>
-<div id="menu"><div id="wrbMenuLeft"><div id="wrbVsStrip"><div class="wrbVsTeam"><span id="wrbVsP1">ATOM</span> VS <span id="wrbVsP2">ZEUS</span></div><div class="wrbVsArena" id="wrbVsAr">WRB CHAMPIONSHIP STADIUM</div></div><div style="display:none"><canvas id="wrbMenuPortA" width="112" height="112"></canvas><canvas id="wrbMenuPortB" width="112" height="112"></canvas></div><div id="wrbHeroBanner"><div class="wrbHeroEyebrow" id="wrbHeroEyebrow">CHOOSE FROM 93 ROBOTS · 16 MAPS</div><div class="wrbHeroTitle" id="wrbHeroTitle">ATOM</div><div class="wrbHeroMeta" id="wrbHeroMeta">SHOWSTOPPER · AGGDEF · SHORT REACH</div><div id="wrbHeroStats">HP 380 · PWR 105% · SPD 15</div><div id="wrbLoadRow"><label>+P1 .glb<input type="file" id="loadP1" accept=".glb" style="display:none"></label><label>+Opp .glb<input type="file" id="loadP2" accept=".glb" style="display:none"></label><label>+Map .glb<input type="file" id="loadArena" accept=".glb" style="display:none"></label><div style="display:none"><input type="file" id="stad" accept=".glb"></div></div></div></div><div id="wrbMenuRight"><div id="wrbTabsRow"><button type="button" class="wrbTabBtn act" data-tab="p1">YOUR ROBOT <small id="tabP1Tag">ATOM</small></button><button type="button" class="wrbTabBtn" data-tab="opp">OPPONENT <small id="tabOppTag">AUTO</small></button><button type="button" class="wrbTabBtn" data-tab="arena">MAP <small id="tabArTag">AUTO</small></button></div><div id="wrbFilterRow"><select id="mode"><option value="champ" selected>WRB Championship (5-Round vs ZEUS)</option><option value="timed5">Timed Match (5:00)</option><option value="timed">Timed Match (8:00)</option><option value="timed10">Endurance (10:00)</option><option value="free">Free Fight</option><option value="ko">Knockout Mode</option><option value="switch">Character Switch</option><option value="practice">Practice Mode</option></select><input type="text" id="wrbSearch" placeholder="Search robot / map..."></div><div id="wrbGrid"></div><div id="wrbHiddenSels" style="display:none"><select id="pick"><option value="atom" selected>ATOM [Counter · Quick]</option><option value="zeus">ZEUS [Balanced · Boss]</option><option value="ambush">AMBUSH [Balanced · Brawler]</option><option value="biowar">BIOWAR [Aggressive · Acid]</option><option value="twincities">TWIN CITIES [Aggressive · Heavy]</option><option value="metro">METRO [Heavyweight · Crusher]</option><option value="asura">ASURA [4-Arm Fury · Combo]</option><option value="midas">MIDAS STEEL [Heavyweight · Gold]</option><option value="noisy">NOISY BOY [Agile · Striker]</option></select><select id="opp"><option value="auto" selected>Opponent: WRB 5-Round Championship</option><option value="atom">ATOM [Counter · Quick]</option><option value="zeus">ZEUS [Balanced · Boss]</option><option value="ambush">AMBUSH [Balanced · Brawler]</option><option value="biowar">BIOWAR [Aggressive · Acid]</option><option value="twincities">TWIN CITIES [Aggressive · Heavy]</option><option value="metro">METRO [Heavyweight · Crusher]</option><option value="asura">ASURA [4-Arm Fury · Combo]</option><option value="midas">MIDAS STEEL [Heavyweight · Gold]</option><option value="noisy">NOISY BOY [Agile · Striker]</option></select><select id="arena"><option value="auto" selected>Arena: WRB Auto-Stage</option><option value="ufc_wrb">Arena: WRB CHAMPIONSHIP STADIUM</option><option value="starblaze">Arena: STARBLAZE STADIUM</option><option value="crashpalace">Arena: CRASH PALACE</option><option value="motorcity_spectrum">Arena: MOTORCITY SPECTRUM</option></select></div><div id="wrbMenuFoot"><div id="wrbStatusRow"><div id="rigd" style="color:#9cf"></div><div id="loadMsg" style="color:#ffd24a">93 Robots · 16 Maps · Ready</div></div><div id="res" style="font-size:15px;color:#ffd24a;font-weight:700"></div><div id="wrbActionRow"><button type="button" class="wrbAndBtn" id="androidBtnMenu">ANDROID / APP</button><button type="button" class="wrbDanceBtn" id="danceBtnMenu">DANCE: OFF</button><button type="button" class="wrbSndBtn muted" id="sndBtnMenu">SOUND: OFF</button><button class="go" id="start">FIGHT</button></div></div></div></div><div id="androidModal"><div class="wrbModalCard"><h2>ANDROID &amp; MOBILE PLAY</h2><p>Play <b>Real Steel WRB</b> full-screen Landscape on Android, Tablet, or PC:</p><ul><li><b>Native Landscape APK:</b> <code>Downloads\RealSteel_WRB.apk</code> (Full offline 93 robots &amp; 16 arenas in Landscape mode!)</li><li><b>PWA App Install:</b> Chrome me <b>Install App / Add to Home screen</b> dabakar full-screen Landscape mode me chalayein.</li></ul><div class="wrbModalBtns"><button type="button" class="prim" id="pwaInstallBtn">INSTALL ANDROID APP</button><button type="button" class="gold" id="dlHtmlBtn">DOWNLOAD PORTABLE .HTML</button><button type="button" id="closeAndroidBtn">CLOSE</button></div><p id="androidStatus" style="margin-top:10px;color:#ffd24a;font-size:12px"></p></div></div><div id="pauseModal"><div class="wrbPauseCard"><div class="wrbPauseTitle">MATCH PAUSED</div><button type="button" class="prim" id="resumeFightBtn">RESUME FIGHT</button><button type="button" id="restartFightBtn">RESTART MATCH</button><button type="button" id="exitMenuBtn">MAIN MENU</button></div></div><div id="touchHud"><div id="joyWrap"><div id="joyBase"></div><span class="dpadArr up">&#9650;</span><span class="dpadArr dn">&#9660;</span><span class="dpadArr lt">&#9664;</span><span class="dpadArr rt">&#9654;</span><div id="joyKnob"></div></div><div id="touchBtns"><button type="button" class="tbtn orbRed" data-atk="heavy"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6a3 3 0 0 0-3-3H8a4 4 0 0 0-4 4v5a5 5 0 0 0 3 4.58V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.2A4 4 0 0 0 20 13v-3a2 2 0 0 0-2-2zm-3 8H9v-2h6v2zm3-3a2 2 0 0 1-2 2H9a3 3 0 0 1-3-3V7a2 2 0 0 1 2-2h6a1 1 0 0 1 1 1v3h3v4z"/></svg><span>HEAVY</span></button><button type="button" class="tbtn orbGold" data-atk="jab"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6a3 3 0 0 0-3-3H8a4 4 0 0 0-4 4v5a5 5 0 0 0 3 4.58V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.2A4 4 0 0 0 20 13v-3a2 2 0 0 0-2-2zm-3 8H9v-2h6v2zm3-3a2 2 0 0 1-2 2H9a3 3 0 0 1-3-3V7a2 2 0 0 1 2-2h6a1 1 0 0 1 1 1v3h3v4z"/></svg><span>PUNCH</span></button><button type="button" class="tbtn orbGreen" data-hold="block"><svg viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14l-3.5-3.5 1.41-1.41L11 13.17l4.59-4.59L17 10l-6 6z"/></svg><span>BLOCK</span></button><button type="button" class="tbtn orbKick" data-atk="kick"><svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg><span>KICK</span></button><button type="button" class="tbtn orbSp" id="tbtnSp" data-atk="spBest"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg><span>SP</span></button><button type="button" class="tbtn orbDodge" data-atk="dodge"><svg viewBox="0 0 24 24"><path d="M15 5l-1.41 1.41L16.17 9H4v2h12.17l-2.58 2.59L15 15l5-5-5-5zm-6 14l1.41-1.41L7.83 15H20v-2H7.83l2.58-2.59L9 9l-5 5 5 5z"/></svg><span>DODGE</span></button><button type="button" class="tbtn orbGrab" data-atk="grapple"><svg viewBox="0 0 24 24"><path d="M18 4V3c0-.55-.45-1-1-1h-2c-.55 0-1 .45-1 1v4h-2V2.5c0-.55-.45-1-1-1H9c-.55 0-1 .45-1 1V7H6V4c0-.55-.45-1-1-1s-1 .45-1 1v9.5C4 17.64 7.36 21 11.5 21H13c3.87 0 7-3.13 7-7V5c0-.55-.45-1-1-1h-1z"/></svg><span>THRW</span></button></div></div><div id="hud"><div id="wrbActionDock"><button type="button" class="wrbActBtn" data-mv="liftSlam"><b>T</b>LIFT SLAM</button><button type="button" class="wrbActBtn" data-mv="liftKick"><b>Y</b>LIFT KICK</button><button type="button" class="wrbActBtn" data-mv="liftBox"><b>H</b>LIFT BOX</button><button type="button" class="wrbActBtn" data-mv="oneHandLift"><b>X</b>1-HAND LIFT</button></div>
+<div id="menu"><div id="wrbMenuLeft"><div id="wrbVsStrip"><div class="wrbVsTeam"><span id="wrbVsP1">ATOM</span> VS <span id="wrbVsP2">ZEUS</span></div><div class="wrbVsArena" id="wrbVsAr">WRB CHAMPIONSHIP STADIUM</div></div><div style="display:none"><canvas id="wrbMenuPortA" width="112" height="112"></canvas><canvas id="wrbMenuPortB" width="112" height="112"></canvas></div><div id="wrbHeroBanner"><div class="wrbHeroEyebrow" id="wrbHeroEyebrow">CHOOSE FROM 93 ROBOTS · 16 MAPS</div><div class="wrbHeroTitle" id="wrbHeroTitle">ATOM</div><div class="wrbHeroMeta" id="wrbHeroMeta">SHOWSTOPPER · AGGDEF · SHORT REACH</div><div id="wrbHeroStats">HP 380 · PWR 105% · SPD 15</div><div id="wrbLoadRow"><label>+P1 .glb<input type="file" id="loadP1" accept=".glb" style="display:none"></label><label>+Opp .glb<input type="file" id="loadP2" accept=".glb" style="display:none"></label><label>+Map .glb<input type="file" id="loadArena" accept=".glb" style="display:none"></label><div style="display:none"><input type="file" id="stad" accept=".glb"></div></div></div></div><div id="wrbMenuRight"><div id="wrbTabsRow"><button type="button" class="wrbTabBtn act" data-tab="p1">YOUR ROBOT <small id="tabP1Tag">ATOM</small></button><button type="button" class="wrbTabBtn" data-tab="opp">OPPONENT <small id="tabOppTag">AUTO</small></button><button type="button" class="wrbTabBtn" data-tab="arena">MAP <small id="tabArTag">AUTO</small></button></div><div id="wrbFilterRow"><select id="mode"><option value="champ" selected>WRB Championship (5-Round vs ZEUS)</option><option value="timed5">Timed Match (5:00)</option><option value="timed">Timed Match (8:00)</option><option value="timed10">Endurance (10:00)</option><option value="free">Free Fight</option><option value="ko">Knockout Mode</option><option value="switch">Character Switch</option><option value="practice">Practice Mode</option></select><input type="text" id="wrbSearch" placeholder="Search robot / map..."></div><div id="wrbGrid"></div><div id="wrbHiddenSels" style="display:none"><select id="pick"><option value="atom" selected>ATOM [Counter · Quick]</option><option value="zeus">ZEUS [Balanced · Boss]</option><option value="ambush">AMBUSH [Balanced · Brawler]</option><option value="biowar">BIOWAR [Aggressive · Acid]</option><option value="twincities">TWIN CITIES [Aggressive · Heavy]</option><option value="metro">METRO [Heavyweight · Crusher]</option><option value="asura">ASURA [4-Arm Fury · Combo]</option><option value="midas">MIDAS STEEL [Heavyweight · Gold]</option><option value="noisy">NOISY BOY [Agile · Striker]</option></select><select id="opp"><option value="auto" selected>Opponent: WRB 5-Round Championship</option><option value="atom">ATOM [Counter · Quick]</option><option value="zeus">ZEUS [Balanced · Boss]</option><option value="ambush">AMBUSH [Balanced · Brawler]</option><option value="biowar">BIOWAR [Aggressive · Acid]</option><option value="twincities">TWIN CITIES [Aggressive · Heavy]</option><option value="metro">METRO [Heavyweight · Crusher]</option><option value="asura">ASURA [4-Arm Fury · Combo]</option><option value="midas">MIDAS STEEL [Heavyweight · Gold]</option><option value="noisy">NOISY BOY [Agile · Striker]</option></select><select id="arena"><option value="auto" selected>Arena: WRB Auto-Stage</option><option value="ufc_wrb">Arena: WRB CHAMPIONSHIP STADIUM</option><option value="starblaze">Arena: STARBLAZE STADIUM</option><option value="crashpalace">Arena: CRASH PALACE</option><option value="motorcity_spectrum">Arena: MOTORCITY SPECTRUM</option></select></div><div id="wrbMenuFoot"><div id="wrbStatusRow"><div id="rigd" style="color:#9cf"></div><div id="loadMsg" style="color:#ffd24a">93 Robots · 16 Maps · Ready</div></div><div id="res" style="font-size:15px;color:#ffd24a;font-weight:700"></div><div id="wrbActionRow"><button type="button" class="wrbAndBtn" id="androidBtnMenu">ANDROID / APP</button><button type="button" class="wrbDanceBtn" id="danceBtnMenu">DANCE: OFF</button><button type="button" class="wrbSndBtn muted" id="sndBtnMenu">SOUND: OFF</button><button class="go" id="start">FIGHT</button></div></div></div></div><div id="androidModal"><div class="wrbModalCard"><h2>ANDROID &amp; MOBILE PLAY</h2><p>Play <b>Real Steel WRB</b> full-screen Landscape on Android, Tablet, or PC:</p><ul><li><b>Native Landscape APK:</b> <code>Downloads\RealSteel_WRB.apk</code> (Full offline 93 robots &amp; 16 arenas in Landscape mode!)</li><li><b>PWA App Install:</b> Chrome me <b>Install App / Add to Home screen</b> dabakar full-screen Landscape mode me chalayein.</li></ul><div class="wrbModalBtns"><button type="button" class="prim" id="pwaInstallBtn">INSTALL ANDROID APP</button><button type="button" class="gold" id="dlHtmlBtn">DOWNLOAD PORTABLE .HTML</button><button type="button" id="closeAndroidBtn">CLOSE</button></div><p id="androidStatus" style="margin-top:10px;color:#ffd24a;font-size:12px"></p></div></div><div id="pauseModal"><div class="wrbPauseCard"><div class="wrbPauseTitle">MATCH PAUSED</div><button type="button" class="prim" id="resumeFightBtn">RESUME FIGHT</button><button type="button" id="restartFightBtn">RESTART MATCH</button><button type="button" id="exitMenuBtn">MAIN MENU</button></div></div><div id="touchHud"><div id="joyWrap"><div id="joyBase"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(120,230,255,0.58)" stroke-width="1.4" stroke-dasharray="16 6"/><circle cx="60" cy="60" r="34" fill="none" stroke="rgba(120,230,255,0.42)" stroke-width="1"/><path d="M60 8 L76 42 L44 42 Z" fill="rgba(115,232,255,0.16)" stroke="rgba(140,242,255,0.75)" stroke-width="1"/><path d="M60 112 L76 78 L44 78 Z" fill="rgba(115,232,255,0.12)" stroke="rgba(140,242,255,0.55)" stroke-width="1"/><path d="M8 60 L42 44 L42 76 Z" fill="rgba(115,232,255,0.14)" stroke="rgba(140,242,255,0.65)" stroke-width="1"/><path d="M112 60 L78 44 L78 76 Z" fill="rgba(115,232,255,0.14)" stroke="rgba(140,242,255,0.65)" stroke-width="1"/><line x1="60" y1="2" x2="60" y2="118" stroke="rgba(125,235,255,0.28)" stroke-width="1"/><line x1="2" y1="60" x2="118" y2="60" stroke="rgba(125,235,255,0.28)" stroke-width="1"/></svg></div><span class="dpadArr up">&#9650;</span><span class="dpadArr dn">&#9660;</span><span class="dpadArr lt">&#9664;</span><span class="dpadArr rt">&#9654;</span><div id="joyKnob"></div></div><div id="touchBtns"><button type="button" class="tbtn orbRed" data-atk="heavy"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6a3 3 0 0 0-3-3H8a4 4 0 0 0-4 4v5a5 5 0 0 0 3 4.58V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.2A4 4 0 0 0 20 13v-3a2 2 0 0 0-2-2zm-3 8H9v-2h6v2zm3-3a2 2 0 0 1-2 2H9a3 3 0 0 1-3-3V7a2 2 0 0 1 2-2h6a1 1 0 0 1 1 1v3h3v4z"/></svg><span>HEAVY</span></button><button type="button" class="tbtn orbGold" data-atk="jab"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6a3 3 0 0 0-3-3H8a4 4 0 0 0-4 4v5a5 5 0 0 0 3 4.58V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.2A4 4 0 0 0 20 13v-3a2 2 0 0 0-2-2zm-3 8H9v-2h6v2zm3-3a2 2 0 0 1-2 2H9a3 3 0 0 1-3-3V7a2 2 0 0 1 2-2h6a1 1 0 0 1 1 1v3h3v4z"/></svg><span>PUNCH</span></button><button type="button" class="tbtn orbGreen" data-hold="block"><svg viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14l-3.5-3.5 1.41-1.41L11 13.17l4.59-4.59L17 10l-6 6z"/></svg><span>BLOCK</span></button><button type="button" class="tbtn orbKick" data-atk="kick"><svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg><span>KICK</span></button><button type="button" class="tbtn orbSp" id="tbtnSp" data-atk="spBest"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg><span>SP</span></button><button type="button" class="tbtn orbDodge" data-atk="dodge"><svg viewBox="0 0 24 24"><path d="M15 5l-1.41 1.41L16.17 9H4v2h12.17l-2.58 2.59L15 15l5-5-5-5zm-6 14l1.41-1.41L7.83 15H20v-2H7.83l2.58-2.59L9 9l-5 5 5 5z"/></svg><span>DODGE</span></button><button type="button" class="tbtn orbGrab" data-atk="grapple"><svg viewBox="0 0 24 24"><path d="M18 4V3c0-.55-.45-1-1-1h-2c-.55 0-1 .45-1 1v4h-2V2.5c0-.55-.45-1-1-1H9c-.55 0-1 .45-1 1V7H6V4c0-.55-.45-1-1-1s-1 .45-1 1v9.5C4 17.64 7.36 21 11.5 21H13c3.87 0 7-3.13 7-7V5c0-.55-.45-1-1-1h-1z"/></svg><span>THRW</span></button></div></div><div id="hud"><div id="wrbActionDock"><button type="button" class="wrbActBtn" data-mv="liftSlam"><b>T</b>LIFT SLAM</button><button type="button" class="wrbActBtn" data-mv="liftKick"><b>Y</b>LIFT KICK</button><button type="button" class="wrbActBtn" data-mv="liftBox"><b>H</b>LIFT BOX</button><button type="button" class="wrbActBtn" data-mv="oneHandLift"><b>X</b>1-HAND LIFT</button></div>
 <div class="bar" id="bA"></div><div class="bar" id="bB"></div>
 <div id="mid"><span id="tm">--</span><small id="rd">ROUND 1</small><button type="button" id="pauseBtn" title="Pause Match [Esc]">&#10074;&#10074;</button></div><div id="combo"></div><div id="msg"></div><div id="tip"></div>
 <button id="sw">SWITCH FIGHTER [Q]</button>
@@ -2105,13 +2125,18 @@ function updateWrbJumbotron(pPr,oPr,arenaName){
     if($('#wrbHeroEyebrow'))$('#wrbHeroEyebrow').textContent='SELECTED 3D ARENA · 16 WRB MAPS';
     if($('#wrbHeroTitle'))$('#wrbHeroTitle').textContent=(arenaName||'WRB STADIUM');
     if($('#wrbHeroMeta'))$('#wrbHeroMeta').textContent=(pPr?pPr.name:'ATOM')+' VS '+(oPr?oPr.name:'ZEUS')+' · LIVE RING PREVIEW';
-    if($('#wrbHeroStats'))$('#wrbHeroStats').textContent='FULL RING MAT · DYNAMIC LIGHTING · CROWD';
+    if($('#wrbHeroStats'))$('#wrbHeroStats').innerHTML='<span class="wrbHoloStat">3D ARENA HOLOGRAM READY</span><span class="wrbHoloStat"><span class="wrbHoloGauge"><i style="width:94%"></i></span>SYNC 94%</span>';
   }else if(showPr){
     const ai=formatAbilityInfo(showPr);
-    if($('#wrbHeroEyebrow'))$('#wrbHeroEyebrow').textContent=(tab==='opp'?'OPPONENT · ':'93 ROBOTS · ')+(arenaName||'WRB STADIUM').slice(0,22);
+    if($('#wrbHeroEyebrow'))$('#wrbHeroEyebrow').textContent=(tab==='opp'?'OPPONENT HOLOGRAM · ':'HOLO ROSTER // 93 ROBOTS · ')+(arenaName||'WRB STADIUM').slice(0,22);
     if($('#wrbHeroTitle'))$('#wrbHeroTitle').textContent=showPr.name||'ROBOT';
     if($('#wrbHeroMeta'))$('#wrbHeroMeta').textContent=`${ai.tag} · ${(showPr.behavior||'AggDef').toUpperCase()} · ${(showPr.reach||'Med').toUpperCase()} REACH`;
-    if($('#wrbHeroStats'))$('#wrbHeroStats').textContent=`HP ${showPr.hp}  ·  PWR ${Math.round((showPr.dm||1)*100)}%  ·  SPD ${Math.round(showPr.sp)}`;
+    if($('#wrbHeroStats')){
+      const hpPct=clamp(Math.round(((showPr.hp||380)/600)*100),25,100);
+      const dmPct=clamp(Math.round(((showPr.dm||1)/1.5)*100),25,100);
+      const spPct=clamp(Math.round(((showPr.sp||12)/18)*100),25,100);
+      $('#wrbHeroStats').innerHTML=`<span class="wrbHoloStat">HP ${showPr.hp} <span class="wrbHoloGauge"><i style="width:${hpPct}%"></i></span></span><span class="wrbHoloStat">PWR ${Math.round((showPr.dm||1)*100)}% <span class="wrbHoloGauge"><i style="width:${dmPct}%"></i></span></span><span class="wrbHoloStat">SPD ${Math.round(showPr.sp)} <span class="wrbHoloGauge"><i style="width:${spPct}%"></i></span></span>`;
+    }
   }
   if(typeof window.renderWrbGrid==='function')window.renderWrbGrid(true);
 }
@@ -2408,14 +2433,22 @@ function setMatchPaused(p){
 }
 barHTML=function(f){
   const ab=(f.cfg.ability&&f.cfg.ability!=='None')?f.cfg.ability.toUpperCase():((f.cfg.behavior||'AGGDEF').toUpperCase());
+  const pct=Math.max(0,Math.round(100*(f.hp||0)/Math.max(1,f.cfg.hp||1)));
   return `<div class="hudPortWrap"><canvas class="hudPortCv" width="112" height="112"></canvas></div>`
     +`<div class="hudBarsCol">`
-      +`<div class="nm"><span>${f.cfg.name}</span><span class="tag">YOU</span></div>`
+      +`<div class="nm"><span>${f.cfg.name}</span><span class="hudHpNum">${pct}%</span><span class="tag">YOU</span></div>`
       +`<div class="tr hpTr"><div class="f"></div></div>`
       +`<div class="tr s stBar"><div class="f"></div></div>`
       +`<div class="tr s sp"><div class="f"></div></div>`
-      +`<div class="hudMetaRow"><span class="kd">KD 0</span><span class="hudAbPill">&#9889; ${ab}</span></div>`
+      +`<div class="hudMetaRow"><span class="kd">KD 0 · SP 0%</span><span class="hudAbPill">&#9889; ${ab}</span></div>`
     +`</div>`;
+};
+// Holographic damage & telemetry popup formatter (reference image style)
+const _basePopup=popup;
+popup=function(P,txt,c){
+  const raw=String(txt||'');
+  const holoTxt=/^[-\d\sA-Z!%]+$/.test(raw)?(c?'// '+raw:'DMG // '+raw):raw;
+  _basePopup(P,holoTxt,c);
 };
 if($('#pauseBtn'))$('#pauseBtn').onclick=()=>setMatchPaused(!window.matchPaused);
 if($('#resumeFightBtn'))$('#resumeFightBtn').onclick=()=>setMatchPaused(false);
@@ -4033,8 +4066,9 @@ async function playNextIntro(){
     for(const f of F){
       const b=$(f.i?'#bB':'#bA');if(!b)continue;
       const hpTr=b.querySelector('.hpTr');if(hpTr)hpTr.classList.toggle('lowHp',f.hp<f.cfg.hp*0.28);
+      const hpNum=b.querySelector('.hudHpNum');if(hpNum)hpNum.textContent=Math.max(0,Math.round(100*f.hp/Math.max(1,f.cfg.hp)))+'%';
       const abP=b.querySelector('.hudAbPill');if(abP)abP.classList.toggle('lit',(f._abFlash||0)>0||f.sp>=40);
-      const kdEl=b.querySelector('.kd');if(kdEl)kdEl.textContent=`KD ${f.kd}${f.sp>=100?' · SP3 READY!':f.sp>=40?' · SP READY':''}`;
+      const kdEl=b.querySelector('.kd');if(kdEl)kdEl.textContent=`KD ${f.kd} · SP ${Math.round(f.sp||0)}%${f.sp>=100?' [MAX]':f.sp>=40?' [RDY]':''}`;
     }
     if(tmStr&&$('#tm'))$('#tm').textContent=tmStr;
     if($('#rd')){
