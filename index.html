@@ -132,6 +132,17 @@ body{font-family:'Chakra Petch','Rajdhani','Bahnschrift Condensed','Segoe UI',sa
 #pauseBtn{margin-top:1px;padding:1px 10px;font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#fff;background:rgba(79,200,255,0.18);border:1px solid rgba(110,220,255,0.55);border-radius:4px;cursor:pointer;line-height:1.2}
 #pauseBtn:hover{background:rgba(255,210,74,0.28);border-color:#ffd24a}
 
+/* ---- VISIBLE IN-FIGHT GRAPPLE / SPECIAL ACTION DOCK (PC + MOBILE) ---- */
+#sw{top:96px!important;left:16px!important;bottom:auto!important;transform:none!important}
+#hudUtilBox{top:96px!important;right:16px!important;bottom:auto!important}
+#ctrl,#help{bottom:54px!important;left:12px!important;font-size:10px!important;line-height:1.28!important}
+#wrbActionDock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;z-index:7;pointer-events:auto}
+.wrbActBtn{font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.6px;padding:6px 10px;border-radius:7px;border:1.5px solid rgba(255,195,90,0.72);background:linear-gradient(180deg,rgba(26,38,66,0.92),rgba(10,16,32,0.95));color:#ffe59e;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.55);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;user-select:none;touch-action:manipulation;transition:transform .08s,background .12s,border-color .12s}
+.wrbActBtn b{background:rgba(255,180,45,0.22);color:#ffd24a;padding:1px 5px;border-radius:4px;font-size:10px;border:1px solid rgba(255,210,74,0.45)}
+.wrbActBtn:hover,.wrbActBtn.act{transform:translateY(-1px) scale(1.03);border-color:#7dff9a;background:linear-gradient(180deg,#d96b08,#8c3b00);color:#fff}
+@media (max-width:960px),(max-height:540px){#wrbActionDock{bottom:6px;gap:4px;transform:translateX(-50%) scale(0.82);transform-origin:bottom center}.wrbActBtn{padding:5px 7px;font-size:10px}}
+@media (max-width:680px){#wrbActionDock{bottom:148px;max-width:94vw;flex-wrap:wrap;justify-content:center}}
+
 #pauseModal{position:fixed;inset:0;z-index:22;display:none;align-items:center;justify-content:center;background:rgba(3,6,14,0.82)}
 #pauseModal.open{display:flex}
 .wrbPauseCard{width:100%;max-width:340px;background:linear-gradient(170deg,#1c2436,#0b0f1a);border:2px solid #f0931a;border-radius:12px;padding:18px;text-align:center;box-shadow:0 16px 50px #000e}
@@ -215,7 +226,7 @@ body{font-family:'Chakra Petch','Rajdhani','Bahnschrift Condensed','Segoe UI',sa
 }
 </style></head><body>
 <div id="load"><h1>ROBOT BOXING</h1><div id="lt">Loading models…</div></div>
-<div id="menu"><div id="wrbMenuLeft"><div id="wrbVsStrip"><div class="wrbVsTeam"><span id="wrbVsP1">ATOM</span> VS <span id="wrbVsP2">ZEUS</span></div><div class="wrbVsArena" id="wrbVsAr">WRB CHAMPIONSHIP STADIUM</div></div><div style="display:none"><canvas id="wrbMenuPortA" width="112" height="112"></canvas><canvas id="wrbMenuPortB" width="112" height="112"></canvas></div><div id="wrbHeroBanner"><div class="wrbHeroEyebrow" id="wrbHeroEyebrow">CHOOSE FROM 93 ROBOTS · 16 MAPS</div><div class="wrbHeroTitle" id="wrbHeroTitle">ATOM</div><div class="wrbHeroMeta" id="wrbHeroMeta">SHOWSTOPPER · AGGDEF · SHORT REACH</div><div id="wrbHeroStats">HP 380 · PWR 105% · SPD 15</div><div id="wrbLoadRow"><label>+P1 .glb<input type="file" id="loadP1" accept=".glb" style="display:none"></label><label>+Opp .glb<input type="file" id="loadP2" accept=".glb" style="display:none"></label><label>+Map .glb<input type="file" id="loadArena" accept=".glb" style="display:none"></label><div style="display:none"><input type="file" id="stad" accept=".glb"></div></div></div></div><div id="wrbMenuRight"><div id="wrbTabsRow"><button type="button" class="wrbTabBtn act" data-tab="p1">YOUR ROBOT <small id="tabP1Tag">ATOM</small></button><button type="button" class="wrbTabBtn" data-tab="opp">OPPONENT <small id="tabOppTag">AUTO</small></button><button type="button" class="wrbTabBtn" data-tab="arena">MAP <small id="tabArTag">AUTO</small></button></div><div id="wrbFilterRow"><select id="mode"><option value="champ" selected>WRB Championship (5-Round vs ZEUS)</option><option value="timed5">Timed Match (5:00)</option><option value="timed">Timed Match (8:00)</option><option value="timed10">Endurance (10:00)</option><option value="free">Free Fight</option><option value="ko">Knockout Mode</option><option value="switch">Character Switch</option><option value="practice">Practice Mode</option></select><input type="text" id="wrbSearch" placeholder="Search robot / map..."></div><div id="wrbGrid"></div><div id="wrbHiddenSels" style="display:none"><select id="pick"><option value="atom" selected>ATOM [Counter · Quick]</option><option value="zeus">ZEUS [Balanced · Boss]</option><option value="ambush">AMBUSH [Balanced · Brawler]</option><option value="biowar">BIOWAR [Aggressive · Acid]</option><option value="twincities">TWIN CITIES [Aggressive · Heavy]</option><option value="metro">METRO [Heavyweight · Crusher]</option><option value="asura">ASURA [4-Arm Fury · Combo]</option><option value="midas">MIDAS STEEL [Heavyweight · Gold]</option><option value="noisy">NOISY BOY [Agile · Striker]</option></select><select id="opp"><option value="auto" selected>Opponent: WRB 5-Round Championship</option><option value="atom">ATOM [Counter · Quick]</option><option value="zeus">ZEUS [Balanced · Boss]</option><option value="ambush">AMBUSH [Balanced · Brawler]</option><option value="biowar">BIOWAR [Aggressive · Acid]</option><option value="twincities">TWIN CITIES [Aggressive · Heavy]</option><option value="metro">METRO [Heavyweight · Crusher]</option><option value="asura">ASURA [4-Arm Fury · Combo]</option><option value="midas">MIDAS STEEL [Heavyweight · Gold]</option><option value="noisy">NOISY BOY [Agile · Striker]</option></select><select id="arena"><option value="auto" selected>Arena: WRB Auto-Stage</option><option value="ufc_wrb">Arena: WRB CHAMPIONSHIP STADIUM</option><option value="starblaze">Arena: STARBLAZE STADIUM</option><option value="crashpalace">Arena: CRASH PALACE</option><option value="motorcity_spectrum">Arena: MOTORCITY SPECTRUM</option></select></div><div id="wrbMenuFoot"><div id="wrbStatusRow"><div id="rigd" style="color:#9cf"></div><div id="loadMsg" style="color:#ffd24a">93 Robots · 16 Maps · Ready</div></div><div id="res" style="font-size:15px;color:#ffd24a;font-weight:700"></div><div id="wrbActionRow"><button type="button" class="wrbAndBtn" id="androidBtnMenu">ANDROID / APP</button><button type="button" class="wrbDanceBtn" id="danceBtnMenu">DANCE: OFF</button><button type="button" class="wrbSndBtn muted" id="sndBtnMenu">SOUND: OFF</button><button class="go" id="start">FIGHT</button></div></div></div></div><div id="androidModal"><div class="wrbModalCard"><h2>ANDROID &amp; MOBILE PLAY</h2><p>Play <b>Real Steel WRB</b> full-screen Landscape on Android, Tablet, or PC:</p><ul><li><b>Native Landscape APK:</b> <code>Downloads\RealSteel_WRB.apk</code> (Full offline 93 robots &amp; 16 arenas in Landscape mode!)</li><li><b>PWA App Install:</b> Chrome me <b>Install App / Add to Home screen</b> dabakar full-screen Landscape mode me chalayein.</li></ul><div class="wrbModalBtns"><button type="button" class="prim" id="pwaInstallBtn">INSTALL ANDROID APP</button><button type="button" class="gold" id="dlHtmlBtn">DOWNLOAD PORTABLE .HTML</button><button type="button" id="closeAndroidBtn">CLOSE</button></div><p id="androidStatus" style="margin-top:10px;color:#ffd24a;font-size:12px"></p></div></div><div id="pauseModal"><div class="wrbPauseCard"><div class="wrbPauseTitle">MATCH PAUSED</div><button type="button" class="prim" id="resumeFightBtn">RESUME FIGHT</button><button type="button" id="restartFightBtn">RESTART MATCH</button><button type="button" id="exitMenuBtn">MAIN MENU</button></div></div><div id="touchHud"><div id="joyWrap"><div id="joyBase"></div><span class="dpadArr up">&#9650;</span><span class="dpadArr dn">&#9660;</span><span class="dpadArr lt">&#9664;</span><span class="dpadArr rt">&#9654;</span><div id="joyKnob"></div></div><div id="touchBtns"><button type="button" class="tbtn orbRed" data-atk="heavy"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6a3 3 0 0 0-3-3H8a4 4 0 0 0-4 4v5a5 5 0 0 0 3 4.58V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.2A4 4 0 0 0 20 13v-3a2 2 0 0 0-2-2zm-3 8H9v-2h6v2zm3-3a2 2 0 0 1-2 2H9a3 3 0 0 1-3-3V7a2 2 0 0 1 2-2h6a1 1 0 0 1 1 1v3h3v4z"/></svg><span>HEAVY</span></button><button type="button" class="tbtn orbGold" data-atk="jab"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6a3 3 0 0 0-3-3H8a4 4 0 0 0-4 4v5a5 5 0 0 0 3 4.58V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.2A4 4 0 0 0 20 13v-3a2 2 0 0 0-2-2zm-3 8H9v-2h6v2zm3-3a2 2 0 0 1-2 2H9a3 3 0 0 1-3-3V7a2 2 0 0 1 2-2h6a1 1 0 0 1 1 1v3h3v4z"/></svg><span>PUNCH</span></button><button type="button" class="tbtn orbGreen" data-hold="block"><svg viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14l-3.5-3.5 1.41-1.41L11 13.17l4.59-4.59L17 10l-6 6z"/></svg><span>BLOCK</span></button><button type="button" class="tbtn orbKick" data-atk="kick"><svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg><span>KICK</span></button><button type="button" class="tbtn orbSp" id="tbtnSp" data-atk="spBest"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg><span>SP</span></button><button type="button" class="tbtn orbDodge" data-atk="dodge"><svg viewBox="0 0 24 24"><path d="M15 5l-1.41 1.41L16.17 9H4v2h12.17l-2.58 2.59L15 15l5-5-5-5zm-6 14l1.41-1.41L7.83 15H20v-2H7.83l2.58-2.59L9 9l-5 5 5 5z"/></svg><span>DODGE</span></button><button type="button" class="tbtn orbGrab" data-atk="grapple"><svg viewBox="0 0 24 24"><path d="M18 4V3c0-.55-.45-1-1-1h-2c-.55 0-1 .45-1 1v4h-2V2.5c0-.55-.45-1-1-1H9c-.55 0-1 .45-1 1V7H6V4c0-.55-.45-1-1-1s-1 .45-1 1v9.5C4 17.64 7.36 21 11.5 21H13c3.87 0 7-3.13 7-7V5c0-.55-.45-1-1-1h-1z"/></svg><span>THRW</span></button></div></div><div id="hud">
+<div id="menu"><div id="wrbMenuLeft"><div id="wrbVsStrip"><div class="wrbVsTeam"><span id="wrbVsP1">ATOM</span> VS <span id="wrbVsP2">ZEUS</span></div><div class="wrbVsArena" id="wrbVsAr">WRB CHAMPIONSHIP STADIUM</div></div><div style="display:none"><canvas id="wrbMenuPortA" width="112" height="112"></canvas><canvas id="wrbMenuPortB" width="112" height="112"></canvas></div><div id="wrbHeroBanner"><div class="wrbHeroEyebrow" id="wrbHeroEyebrow">CHOOSE FROM 93 ROBOTS · 16 MAPS</div><div class="wrbHeroTitle" id="wrbHeroTitle">ATOM</div><div class="wrbHeroMeta" id="wrbHeroMeta">SHOWSTOPPER · AGGDEF · SHORT REACH</div><div id="wrbHeroStats">HP 380 · PWR 105% · SPD 15</div><div id="wrbLoadRow"><label>+P1 .glb<input type="file" id="loadP1" accept=".glb" style="display:none"></label><label>+Opp .glb<input type="file" id="loadP2" accept=".glb" style="display:none"></label><label>+Map .glb<input type="file" id="loadArena" accept=".glb" style="display:none"></label><div style="display:none"><input type="file" id="stad" accept=".glb"></div></div></div></div><div id="wrbMenuRight"><div id="wrbTabsRow"><button type="button" class="wrbTabBtn act" data-tab="p1">YOUR ROBOT <small id="tabP1Tag">ATOM</small></button><button type="button" class="wrbTabBtn" data-tab="opp">OPPONENT <small id="tabOppTag">AUTO</small></button><button type="button" class="wrbTabBtn" data-tab="arena">MAP <small id="tabArTag">AUTO</small></button></div><div id="wrbFilterRow"><select id="mode"><option value="champ" selected>WRB Championship (5-Round vs ZEUS)</option><option value="timed5">Timed Match (5:00)</option><option value="timed">Timed Match (8:00)</option><option value="timed10">Endurance (10:00)</option><option value="free">Free Fight</option><option value="ko">Knockout Mode</option><option value="switch">Character Switch</option><option value="practice">Practice Mode</option></select><input type="text" id="wrbSearch" placeholder="Search robot / map..."></div><div id="wrbGrid"></div><div id="wrbHiddenSels" style="display:none"><select id="pick"><option value="atom" selected>ATOM [Counter · Quick]</option><option value="zeus">ZEUS [Balanced · Boss]</option><option value="ambush">AMBUSH [Balanced · Brawler]</option><option value="biowar">BIOWAR [Aggressive · Acid]</option><option value="twincities">TWIN CITIES [Aggressive · Heavy]</option><option value="metro">METRO [Heavyweight · Crusher]</option><option value="asura">ASURA [4-Arm Fury · Combo]</option><option value="midas">MIDAS STEEL [Heavyweight · Gold]</option><option value="noisy">NOISY BOY [Agile · Striker]</option></select><select id="opp"><option value="auto" selected>Opponent: WRB 5-Round Championship</option><option value="atom">ATOM [Counter · Quick]</option><option value="zeus">ZEUS [Balanced · Boss]</option><option value="ambush">AMBUSH [Balanced · Brawler]</option><option value="biowar">BIOWAR [Aggressive · Acid]</option><option value="twincities">TWIN CITIES [Aggressive · Heavy]</option><option value="metro">METRO [Heavyweight · Crusher]</option><option value="asura">ASURA [4-Arm Fury · Combo]</option><option value="midas">MIDAS STEEL [Heavyweight · Gold]</option><option value="noisy">NOISY BOY [Agile · Striker]</option></select><select id="arena"><option value="auto" selected>Arena: WRB Auto-Stage</option><option value="ufc_wrb">Arena: WRB CHAMPIONSHIP STADIUM</option><option value="starblaze">Arena: STARBLAZE STADIUM</option><option value="crashpalace">Arena: CRASH PALACE</option><option value="motorcity_spectrum">Arena: MOTORCITY SPECTRUM</option></select></div><div id="wrbMenuFoot"><div id="wrbStatusRow"><div id="rigd" style="color:#9cf"></div><div id="loadMsg" style="color:#ffd24a">93 Robots · 16 Maps · Ready</div></div><div id="res" style="font-size:15px;color:#ffd24a;font-weight:700"></div><div id="wrbActionRow"><button type="button" class="wrbAndBtn" id="androidBtnMenu">ANDROID / APP</button><button type="button" class="wrbDanceBtn" id="danceBtnMenu">DANCE: OFF</button><button type="button" class="wrbSndBtn muted" id="sndBtnMenu">SOUND: OFF</button><button class="go" id="start">FIGHT</button></div></div></div></div><div id="androidModal"><div class="wrbModalCard"><h2>ANDROID &amp; MOBILE PLAY</h2><p>Play <b>Real Steel WRB</b> full-screen Landscape on Android, Tablet, or PC:</p><ul><li><b>Native Landscape APK:</b> <code>Downloads\RealSteel_WRB.apk</code> (Full offline 93 robots &amp; 16 arenas in Landscape mode!)</li><li><b>PWA App Install:</b> Chrome me <b>Install App / Add to Home screen</b> dabakar full-screen Landscape mode me chalayein.</li></ul><div class="wrbModalBtns"><button type="button" class="prim" id="pwaInstallBtn">INSTALL ANDROID APP</button><button type="button" class="gold" id="dlHtmlBtn">DOWNLOAD PORTABLE .HTML</button><button type="button" id="closeAndroidBtn">CLOSE</button></div><p id="androidStatus" style="margin-top:10px;color:#ffd24a;font-size:12px"></p></div></div><div id="pauseModal"><div class="wrbPauseCard"><div class="wrbPauseTitle">MATCH PAUSED</div><button type="button" class="prim" id="resumeFightBtn">RESUME FIGHT</button><button type="button" id="restartFightBtn">RESTART MATCH</button><button type="button" id="exitMenuBtn">MAIN MENU</button></div></div><div id="touchHud"><div id="joyWrap"><div id="joyBase"></div><span class="dpadArr up">&#9650;</span><span class="dpadArr dn">&#9660;</span><span class="dpadArr lt">&#9664;</span><span class="dpadArr rt">&#9654;</span><div id="joyKnob"></div></div><div id="touchBtns"><button type="button" class="tbtn orbRed" data-atk="heavy"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6a3 3 0 0 0-3-3H8a4 4 0 0 0-4 4v5a5 5 0 0 0 3 4.58V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.2A4 4 0 0 0 20 13v-3a2 2 0 0 0-2-2zm-3 8H9v-2h6v2zm3-3a2 2 0 0 1-2 2H9a3 3 0 0 1-3-3V7a2 2 0 0 1 2-2h6a1 1 0 0 1 1 1v3h3v4z"/></svg><span>HEAVY</span></button><button type="button" class="tbtn orbGold" data-atk="jab"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6a3 3 0 0 0-3-3H8a4 4 0 0 0-4 4v5a5 5 0 0 0 3 4.58V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.2A4 4 0 0 0 20 13v-3a2 2 0 0 0-2-2zm-3 8H9v-2h6v2zm3-3a2 2 0 0 1-2 2H9a3 3 0 0 1-3-3V7a2 2 0 0 1 2-2h6a1 1 0 0 1 1 1v3h3v4z"/></svg><span>PUNCH</span></button><button type="button" class="tbtn orbGreen" data-hold="block"><svg viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14l-3.5-3.5 1.41-1.41L11 13.17l4.59-4.59L17 10l-6 6z"/></svg><span>BLOCK</span></button><button type="button" class="tbtn orbKick" data-atk="kick"><svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg><span>KICK</span></button><button type="button" class="tbtn orbSp" id="tbtnSp" data-atk="spBest"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg><span>SP</span></button><button type="button" class="tbtn orbDodge" data-atk="dodge"><svg viewBox="0 0 24 24"><path d="M15 5l-1.41 1.41L16.17 9H4v2h12.17l-2.58 2.59L15 15l5-5-5-5zm-6 14l1.41-1.41L7.83 15H20v-2H7.83l2.58-2.59L9 9l-5 5 5 5z"/></svg><span>DODGE</span></button><button type="button" class="tbtn orbGrab" data-atk="grapple"><svg viewBox="0 0 24 24"><path d="M18 4V3c0-.55-.45-1-1-1h-2c-.55 0-1 .45-1 1v4h-2V2.5c0-.55-.45-1-1-1H9c-.55 0-1 .45-1 1V7H6V4c0-.55-.45-1-1-1s-1 .45-1 1v9.5C4 17.64 7.36 21 11.5 21H13c3.87 0 7-3.13 7-7V5c0-.55-.45-1-1-1h-1z"/></svg><span>THRW</span></button></div></div><div id="hud"><div id="wrbActionDock"><button type="button" class="wrbActBtn" data-mv="liftSlam"><b>T</b>LIFT SLAM</button><button type="button" class="wrbActBtn" data-mv="liftKick"><b>Y</b>LIFT KICK</button><button type="button" class="wrbActBtn" data-mv="liftBox"><b>H</b>LIFT BOX</button><button type="button" class="wrbActBtn" data-mv="oneHandLift"><b>X</b>1-HAND LIFT</button></div>
 <div class="bar" id="bA"></div><div class="bar" id="bB"></div>
 <div id="mid"><span id="tm">--</span><small id="rd">ROUND 1</small><button type="button" id="pauseBtn" title="Pause Match [Esc]">&#10074;&#10074;</button></div><div id="combo"></div><div id="msg"></div><div id="tip"></div>
 <button id="sw">SWITCH FIGHTER [Q]</button>
@@ -2161,7 +2172,7 @@ function styleWrbArenaMeshes(sc,arenaKey,lmData){
   sc.scale.setScalar(3.9);
   sc.position.set(0,0,0);
   sc.updateMatrixWorld(true);
-  const mxAniso=Math.min(2,(R.capabilities&&R.capabilities.getMaxAnisotropy&&R.capabilities.getMaxAnisotropy())||2);
+  const mxAniso=Math.min(8,(R.capabilities&&R.capabilities.getMaxAnisotropy&&R.capabilities.getMaxAnisotropy())||4);
   const rayTargets=[],allTargets=[],lmMatCache=new Map();
   const lmMean=(lmData&&lmData.mean)||0.35;
   const lmInt=clamp(1.36/Math.max(lmMean,0.22),1.15,2.10);
@@ -2241,10 +2252,10 @@ async function applyArena(arenaKey){
   curArenaKey=arenaKey||'ufc_wrb';
   const a=ARENAS[curArenaKey]||ARENAS.ufc_wrb;
   scene.background.setHex(a.bg);
-  scene.fog=new THREE.FogExp2(a.fog,Math.min(a.fogD||0.0014,0.0016));
-  R.toneMappingExposure=Math.min(a.exp||1.10,1.14);
-  key.color.setHex(a.keyCol||0xffffff);key.castShadow=(R&&R.shadowMap&&R.shadowMap.enabled);
-  WRB_LIGHT.key=1.96;WRB_LIGHT.fill=0.78;WRB_LIGHT.hemi=0.96;
+  scene.fog=new THREE.FogExp2(a.fog,Math.min(a.fogD||0.0011,0.0011));
+  R.toneMappingExposure=Math.min(a.exp||1.12,1.16);
+  key.color.setHex(a.keyCol||0xffffff);key.castShadow=false;
+  WRB_LIGHT.key=2.08;WRB_LIGHT.fill=0.86;WRB_LIGHT.hemi=1.02;
   key.intensity=WRB_LIGHT.key;
   hemi.color.setHex(a.hemiSky||0xdce8ff);hemi.groundColor.setHex(a.hemiGnd||0x202838);hemi.intensity=WRB_LIGHT.hemi;
   fillL.intensity=WRB_LIGHT.fill;
@@ -2272,6 +2283,7 @@ async function applyArena(arenaKey){
     styleWrbArenaMeshes(cloneSc,curArenaKey,gltf._lmData);
     arenaGroup.add(cloneSc);
     window._wrbBuiltArena=curArenaKey;
+    if(R&&R.compile)try{R.compile(scene,camera);}catch(e){}
   }catch(err){
     console.warn('Arena GLB fallback:',err);
     window._wrbBuiltArena='';
@@ -2325,17 +2337,19 @@ if(typeof Fighter!=='undefined'){
   };
   const _loop=loop;
   window._wrbManRaf=true;
-  let lastF=performance.now(),_shFrm=0,_avgDt=0.0167,_perfLow=false;
+  let lastF=performance.now(),_avgDt=0.0167,_dprLvl=0,_slowCnt=0;
   loop=function(now){
     const _fStart=performance.now();
     const rawDt=(now-lastF)/1000;lastF=now;
     const fdt=Math.min(0.05,Math.max(0.001,rawDt));
-    if(rawDt>0&&rawDt<1.2){
-      _avgDt=_avgDt*0.86+rawDt*0.14;
-      if(!_perfLow&&_avgDt>0.032){
-        _perfLow=true;
-        if(R&&R.shadowMap&&R.shadowMap.enabled){R.shadowMap.enabled=false;if(key)key.castShadow=false;}
-        if(R&&R.setPixelRatio){R.setPixelRatio(Math.min(devicePixelRatio||1,0.75));R.setSize(innerWidth,innerHeight);}
+    if(rawDt>0&&rawDt<1.0){
+      _avgDt=_avgDt*0.88+rawDt*0.12;
+      if(_avgDt>0.028){_slowCnt++;}else{_slowCnt=Math.max(0,_slowCnt-1);}
+      if(_slowCnt>18&&_dprLvl<2&&R&&R.setPixelRatio){
+        _slowCnt=0;_dprLvl++;
+        const nextPr=_dprLvl===1?1.0:0.85;
+        R.setPixelRatio(Math.min(devicePixelRatio||1,nextPr));
+        R.setSize(innerWidth,innerHeight);
       }
     }
     if(gs==='menu'&&F.length===2&&F[0].cur&&F[1].cur){
@@ -2349,12 +2363,11 @@ if(typeof Fighter!=='undefined'){
       if(f&&f._abFlash>0)f._abFlash=Math.max(0,f._abFlash-fdt);
     }
     for(const p of parts){if(p.l>0&&p.v.lengthSq()>0.2){_spTmp.copy(p.m.position).add(p.v);p.m.lookAt(_spTmp);}}
-    if(R&&R.shadowMap&&R.shadowMap.enabled){R.shadowMap.needsUpdate=true;}
     slowT=0;
     _loop(now);
     const _fMs=performance.now()-_fStart;
-    if(gs==='menu'&&_fMs>45){
-      setTimeout(()=>requestAnimationFrame(loop),24);
+    if(_fMs>36||(gs==='menu'&&_fMs>20)){
+      setTimeout(()=>requestAnimationFrame(loop),gs==='menu'?22:8);
     }else{
       requestAnimationFrame(loop);
     }
@@ -2429,7 +2442,7 @@ async function initRingCardGirl(){
     const bb=new THREE.Box3().setFromObject(sc),cen=bb.getCenter(V()),sz=bb.getSize(V());
     const s=7.35/Math.max(sz.y,0.2);
     sc.position.set(-cen.x,-bb.min.y,-cen.z);RC.face.add(sc);RC.face.scale.setScalar(s);
-    const mxAniso=Math.min(2,(R.capabilities&&R.capabilities.getMaxAnisotropy&&R.capabilities.getMaxAnisotropy())||2);
+    const mxAniso=Math.min(8,(R.capabilities&&R.capabilities.getMaxAnisotropy&&R.capabilities.getMaxAnisotropy())||4);
     sc.traverse(o=>{
       if(o.isMesh){
         o.frustumCulled=false;o.castShadow=true;o.receiveShadow=false;
@@ -2794,22 +2807,22 @@ const CHAMP_LADDER=[
   {roundName:'FINAL ROUND',preset:'zeus',arena:'motorcity_spectrum',hpMul:1.25,dmMul:1.15}
 ];
 
-// Crisp 60FPS Resolution + Fast Direct Render (NO PCFSoft 9-tap full-arena fillrate choke!)
+// HD High-Quality Three.js Pipeline + Adaptive Locked 60FPS + Crisp Foot Contact Shadows
 const _isMobDev=/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-R.setPixelRatio(Math.min(devicePixelRatio||1,_isMobDev?0.92:1.0));
+R.setPixelRatio(Math.min(devicePixelRatio||1,_isMobDev?1.25:1.5));
 R.setSize(innerWidth,innerHeight);
-R.toneMappingExposure=1.06;
-R.shadowMap.enabled=!_isMobDev;
-R.shadowMap.type=THREE.BasicShadowMap;
+R.outputColorSpace=THREE.SRGBColorSpace;
+R.toneMapping=THREE.ACESFilmicToneMapping;
+R.toneMappingExposure=1.12;
+R.shadowMap.enabled=false;
 R.shadowMap.autoUpdate=false;
-R.shadowMap.needsUpdate=true;
 if(typeof comp!=='undefined'&&comp){
   comp.render=()=>R.render(scene,camera);
   comp.setSize=()=>{};
   try{if(typeof bloom!=='undefined'&&bloom&&bloom.dispose)bloom.dispose();if(comp.renderTarget1)comp.renderTarget1.dispose();if(comp.renderTarget2)comp.renderTarget2.dispose();}catch(e){}
 }
 destroyDummyRing();
-key.castShadow=!_isMobDev;
+key.castShadow=false;
 if(key&&key.shadow){
   key.shadow.mapSize.set(512,512);
   key.shadow.camera.left=-18;key.shadow.camera.right=18;key.shadow.camera.top=18;key.shadow.camera.bottom=-18;
@@ -2855,7 +2868,7 @@ function applyHighQualMats(sc,col,isWrb){
     sc.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.castShadow=true;o.receiveShadow=false;for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(m){m.side=THREE.DoubleSide;m.needsUpdate=true;}}});
     return;
   }
-  const mxAniso=Math.min(2,(R.capabilities&&R.capabilities.getMaxAnisotropy&&R.capabilities.getMaxAnisotropy())||2);
+  const mxAniso=Math.min(8,(R.capabilities&&R.capabilities.getMaxAnisotropy&&R.capabilities.getMaxAnisotropy())||4);
   sc.traverse(o=>{
     if(!o.isMesh||!o.visible)return;
     o.frustumCulled=false;
@@ -2867,28 +2880,32 @@ function applyHighQualMats(sc,col,isWrb){
       m.side=THREE.DoubleSide;
       if(!isFXGlow&&m.transparent&&m.opacity>=0.20&&m.opacity<0.99){m.opacity=1;m.transparent=false;m.depthWrite=true;}
       else if(m.transparent){m.depthWrite=false;}
-      if(m.map){m.map.colorSpace=THREE.SRGBColorSpace;m.map.anisotropy=mxAniso;m.map.minFilter=THREE.LinearMipmapLinearFilter;}
-      if(m.normalMap){if(m.normalScale)m.normalScale.set(1.25,1.25);m.normalMap.anisotropy=mxAniso;}
+      if(m.map){m.map.colorSpace=THREE.SRGBColorSpace;m.map.anisotropy=mxAniso;m.map.minFilter=THREE.LinearMipmapLinearFilter;m.map.magFilter=THREE.LinearFilter;}
+      if(m.normalMap){if(m.normalScale)m.normalScale.set(1.38,1.38);m.normalMap.anisotropy=mxAniso;}
       if(m.roughnessMap)m.roughnessMap.anisotropy=mxAniso;
       if(m.metalnessMap)m.metalnessMap.anisotropy=mxAniso;
       if(m.aoMap)m.aoMap.anisotropy=mxAniso;
-      if(m.emissiveMap){m.emissiveMap.colorSpace=THREE.SRGBColorSpace;m.emissiveIntensity=Math.max(m.emissiveIntensity||1.0,1.4);}
-      else if(m.emissive&&(m.emissive.r+m.emissive.g+m.emissive.b)>0.15)m.emissiveIntensity=Math.max(m.emissiveIntensity||1.1,1.4);
+      if(m.emissiveMap){m.emissiveMap.colorSpace=THREE.SRGBColorSpace;m.emissiveIntensity=Math.max(m.emissiveIntensity||1.0,1.55);}
+      else if(m.emissive&&(m.emissive.r+m.emissive.g+m.emissive.b)>0.15)m.emissiveIntensity=Math.max(m.emissiveIntensity||1.1,1.55);
       if(!m.roughnessMap&&!m.metalnessMap){
-        m.metalness=clamp(m.metalness??0.52,0.25,0.78);
-        m.roughness=clamp(m.roughness??0.38,0.22,0.62);
+        m.metalness=clamp(m.metalness??0.56,0.28,0.82);
+        m.roughness=clamp(m.roughness??0.34,0.20,0.58);
       }
-      m.envMapIntensity=1.25;
+      m.envMapIntensity=1.48;
       m.needsUpdate=true;
     }
   });
 }
+const rimL=new THREE.DirectionalLight(0x88ccff,1.35);
+rimL.position.set(-10,22,18);
+scene.add(rimL,rimL.target);
 let menuDancing=false;
 updateLights=function(dt,t){
   boost=Math.max(0,boost-dt*1.2);
   flash.intensity=Math.max(0,flash.intensity-dt*4000);
   flash.intensity=Math.min(flash.intensity||0,120);
-  key.position.set(8,38,-14);key.target.position.set(0,0,0);
+  key.position.set(10,40,-14);key.target.position.set(0,0,0);
+  rimL.position.set(-12,24,18);rimL.target.position.set(0,2,0);
   key.intensity=WRB_LIGHT.key;fillL.intensity=WRB_LIGHT.fill;hemi.intensity=WRB_LIGHT.hemi;
 };
 
@@ -3281,6 +3298,7 @@ async function swapFighterModel(idx,pr,hpMul=1,dmMul=1){
   f.state='idle';f.t=0;f.tx=0;f.tv=0;f.tilt.rotation.x=0;f.tilt.position.y=0;
   f._loadedFile=pr.file;
   f.pose(0.05);
+  if(R&&R.compile)try{R.compile(scene,camera);}catch(e){}
 }
 
 let _stageBusy=false,_stageNeed=false;
@@ -3855,9 +3873,13 @@ async function playNextIntro(){
       this._kickClip='mix_mma_kick';
     }
     _go.call(this,name);
-    if(this.move&&this.move.grab){
-      this.dur=clamp(this.dur,1.15,1.58);
-      this.hitDone=true;
+    if(this.move){
+      if(this.move.grab){
+        this.dur=clamp(this.dur,1.10,1.42);
+        this.hitDone=true;
+      }else{
+        this.dur=clamp(this.dur,0.28,this.move.spTier?1.42:0.74);
+      }
     }
     if(this.move&&this.move.jump){this.vy=this.move.jump;boost=1;shake=0.45;S.whoosh();}
     if(this.move&&this.move.spCost)this.sp=Math.max(0,this.sp-this.move.spCost);
@@ -4392,11 +4414,19 @@ async function playNextIntro(){
     if(e.code==='KeyQ'){e.preventDefault();e.stopImmediatePropagation();if(pf.state==='dance'){pf.state='idle';syncDanceBtns();}pf._reactDanceT=0;buf=[_qMoves[_qIdx++%_qMoves.length],0.42];return;}
     if(e.code==='KeyE'){e.preventDefault();e.stopImmediatePropagation();if(pf.state==='dance'){pf.state='idle';syncDanceBtns();}pf._reactDanceT=0;buf=[_eMoves[_eIdx++%_eMoves.length],0.42];return;}
     if(e.code==='KeyZ'){e.preventDefault();e.stopImmediatePropagation();if(pf.state==='dance'){pf.state='idle';syncDanceBtns();}pf._reactDanceT=0;buf=[Math.random()<.65?'kick':'fkick',0.4];return;}
+    const fireGrab=(mv)=>{
+      if(gs!=='fight'||!pf||window.matchPaused)return;
+      if(pf.state==='dance'){pf.state='idle';syncDanceBtns();}
+      pf._reactDanceT=0;
+      buf=[mv,0.5];
+      const b=document.querySelector('#wrbActionDock .wrbActBtn[data-mv="'+mv+'"]');
+      if(b){b.classList.add('act');setTimeout(()=>b.classList.remove('act'),220);}
+    };
     if(e.code==='KeyC'){e.preventDefault();e.stopImmediatePropagation();if(pf.state==='dance'){pf.state='idle';syncDanceBtns();}pf._reactDanceT=0;buf=[Math.random()<.5?'flyPunch':'jumpAtk',0.4];return;}
-    if(e.code==='KeyT'){e.preventDefault();e.stopImmediatePropagation();if(pf.state==='dance'){pf.state='idle';syncDanceBtns();}pf._reactDanceT=0;buf=['liftSlam',0.45];return;}
-    if(e.code==='KeyY'){e.preventDefault();e.stopImmediatePropagation();if(pf.state==='dance'){pf.state='idle';syncDanceBtns();}pf._reactDanceT=0;buf=['liftKick',0.45];return;}
-    if(e.code==='KeyH'){e.preventDefault();e.stopImmediatePropagation();if(pf.state==='dance'){pf.state='idle';syncDanceBtns();}pf._reactDanceT=0;buf=['liftBox',0.45];return;}
-    if(e.code==='KeyX'){e.preventDefault();e.stopImmediatePropagation();if(pf.state==='dance'){pf.state='idle';syncDanceBtns();}pf._reactDanceT=0;buf=['oneHandLift',0.45];return;}
+    if(e.code==='KeyT'){e.preventDefault();e.stopImmediatePropagation();fireGrab('liftSlam');return;}
+    if(e.code==='KeyY'){e.preventDefault();e.stopImmediatePropagation();fireGrab('liftKick');return;}
+    if(e.code==='KeyH'){e.preventDefault();e.stopImmediatePropagation();fireGrab('liftBox');return;}
+    if(e.code==='KeyX'){e.preventDefault();e.stopImmediatePropagation();fireGrab('oneHandLift');return;}
     if(e.code==='KeyF'){if(pf.state==='dance'){pf.state='idle';syncDanceBtns();}pf._reactDanceT=0;return;}
     if(e.code==='Digit1'){if(pf.sp>=40)buf=['sp1',0.4];else tip('Need 40% SP for Special 1');return;}
     if(e.code==='Digit2'){if(pf.sp>=70)buf=['sp2',0.4];else tip('Need 70% SP for Special 2');return;}
@@ -4412,10 +4442,11 @@ async function playNextIntro(){
   let touchForced=null;
   const isTouchCap=()=>/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)||(window.matchMedia&&window.matchMedia('(pointer: coarse) and (hover: none)').matches);
   function syncTouchHud(){
-    const th=$('#touchHud'),tb=$('#touchBtnHud'),hp=$('#help');
+    const th=$('#touchHud'),tb=$('#touchBtnHud'),hp=$('#help'),dk=$('#wrbActionDock');
     const show=(gs==='fight')&&(touchForced!==null?touchForced:isTouchCap());
     if(th)th.classList.toggle('on',!!show);
     if(hp)hp.style.display=(!show&&gs==='fight')?'grid':'none';
+    if(dk)dk.style.display=(gs==='fight')?'flex':'none';
     if(tb){
       const lbl=touchForced===null?'TOUCH: AUTO':(touchForced?'TOUCH: ON':'TOUCH: OFF');
       tb.textContent=lbl;
@@ -4485,6 +4516,18 @@ async function playNextIntro(){
         btn.addEventListener('pointerup',rel);btn.addEventListener('pointercancel',rel);
       });
     }
+    document.querySelectorAll('#wrbActionDock .wrbActBtn').forEach(btn=>{
+      const mv=btn.dataset.mv;
+      btn.addEventListener('pointerdown',e=>{
+        e.preventDefault();e.stopPropagation();
+        if(gs!=='fight'||window.matchPaused)return;
+        const pf=F[ctrl];
+        if(pf&&pf.state==='dance'){pf.state='idle';syncDanceBtns();}
+        if(pf)pf._reactDanceT=0;
+        buf=[mv,0.5];
+        btn.classList.add('act');setTimeout(()=>btn.classList.remove('act'),220);
+      });
+    });
   }
   let deferredInstallPrompt=null;
   if(location.protocol!=='file:'){
@@ -4765,13 +4808,21 @@ function wrbSample(key,p,mirror=false){
     }
     window._wrbStepCtx=this;
     try{_upd.call(this,dt,safeInp,foe,passive);}finally{window._wrbStepCtx=null;}
-    if(!this.isAI&&this.state==='atk'&&this.dur&&(this.t/this.dur)>0.70&&safeInp&&safeInp.atk&&safeInp.atk!=='counter'&&safeInp.atk!=='special'&&this.st>8&&!this.took){
+    if(!this.isAI&&this.state==='atk'&&this.dur&&(this.t/this.dur)>0.58&&safeInp&&safeInp.atk&&safeInp.atk!=='counter'&&safeInp.atk!=='special'&&this.st>8&&!this.took){
       this.go(M[safeInp.atk]?safeInp.atk:'jab');this.took=true;
     }
     if(this.state==='atk'&&this.move&&this.move.grab&&foe){
       const gp=clamp(this.t/Math.max(this.dur,0.1),0,1),gm=this.move.grab,hh=this.cfg.h||9.5;
-      const gReach=(hh+(foe.cfg.h||9.5))*0.46;
-      if(!this._grabLocked&&gp>=0.08&&gp<=0.34&&this.d<=gReach&&foe.state!=='down'&&foe.state!=='lose'&&foe.state!=='get'&&!foe._grabbedBy){
+      const gReach=(hh+(foe.cfg.h||9.5))*0.56;
+      // Auto close gap so grapple moves reliably grab from boxing range instead of whiffing!
+      if(!this._grabLocked&&gp<0.44&&this.d>minD*1.04&&this.d<(hh+(foe.cfg.h||9.5))*0.92){
+        const toF=foe.root.position.clone().sub(this.root.position).setY(0),df=toF.length();
+        if(df>1e-3){
+          const stepD=Math.min(df-minD*0.98,dt*26);
+          if(stepD>0){this.root.position.x+=toF.x/df*stepD;this.root.position.z+=toF.z/df*stepD;this.d=Math.hypot(foe.root.position.x-this.root.position.x,foe.root.position.z-this.root.position.z);}
+        }
+      }
+      if(!this._grabLocked&&gp>=0.05&&gp<=0.44&&this.d<=gReach&&foe.state!=='down'&&foe.state!=='lose'&&foe.state!=='get'&&!foe._grabbedBy){
         if(foe.iframe>0){
           popup(foe.root.position.clone().add(V(0,foe.cfg.h*0.75,0)),'DODGE!',0);
         }else{
@@ -4785,9 +4836,9 @@ function wrbSample(key,p,mirror=false){
         const holdD=minD*1.02;
         let liftH=0;
         if(gm==='liftSlam'){
-          if(gp<0.55)liftH=lerp(0,hh*0.58,sm(clamp((gp-0.12)/0.40,0,1)));
-          else if(gp<0.62)liftH=hh*0.58;
-          else if(gp<0.73)liftH=lerp(hh*0.58,0,sm((gp-0.62)/0.11));
+          if(gp<0.55)liftH=lerp(0,hh*0.68,sm(clamp((gp-0.10)/0.42,0,1)));
+          else if(gp<0.62)liftH=hh*0.68;
+          else if(gp<0.73)liftH=lerp(hh*0.68,0,sm((gp-0.62)/0.11));
           else liftH=0;
           if(this._grabHitStage===0&&gp>=0.72){
             this._grabHitStage=1;foe._grabbedBy=null;foe.py=0;foe.root.position.y=0;foe.state='hit';
@@ -4807,8 +4858,8 @@ function wrbSample(key,p,mirror=false){
             fx(this._strikePt,0x66e0ff,18);
           }
         }else if(gm==='liftBox'){
-          if(gp<0.26)liftH=lerp(0,hh*0.24,sm(clamp((gp-0.10)/0.16,0,1)));
-          else if(gp<0.80)liftH=hh*0.24;
+          if(gp<0.24)liftH=lerp(0,hh*0.32,sm(clamp((gp-0.08)/0.16,0,1)));
+          else if(gp<0.80)liftH=hh*0.32;
           for(const [stIdx,tp] of [[1,0.32],[2,0.48],[3,0.64]]){
             if(this._grabHitStage<stIdx&&gp>=tp){
               this._grabHitStage=stIdx;
@@ -4937,6 +4988,7 @@ function wrbSample(key,p,mirror=false){
     return WRB_PACK.anims[ak+'_specialmove1']?ak+'_specialmove1':'powerfulrighthook';
   }
   const qzRot=new THREE.Quaternion(),qTorsoTg=new THREE.Quaternion(),gndBox=new THREE.Box3();
+  const _pUv=V(),_pFv=V(),_pU2d=V(),_pF2d=V(),_pLPole=V(),_pFq0=new THREE.Quaternion();
   Fighter.prototype.pose=function(dt){
     if(window._wrbDeferPose)return;
     if(!this.ok||!this.cur)return;
@@ -5315,29 +5367,29 @@ function wrbSample(key,p,mirror=false){
     }
 
     // WRB pack vectors (`samp`) are already world-space; only apply torso twist A() to procedural limbs!
-    const A=v=>samp?v.clone():v.clone().applyAxisAngle(Y_,c.twist*0.65);
+    const A=(out,v)=>samp?out.copy(v):out.copy(v).applyAxisAngle(Y_,c.twist*0.65);
     this.tilt.getWorldQuaternion(qT);
     for(let i=0;i<2;i++){
-      let uVec=A(c.u[i]),fVec=A(c.f[i]);
+      const uVec=A(_pUv,c.u[i]),fVec=A(_pFv,c.f[i]);
       if(i===pArm&&strikeW>0.02&&uFaceAim&&fFaceAim){
-        uVec=uVec.clone().lerp(uFaceAim,strikeW*0.72).normalize();
-        fVec=fVec.clone().lerp(fFaceAim,strikeW*0.72).normalize();
+        uVec.lerp(uFaceAim,strikeW*0.72).normalize();
+        fVec.lerp(fFaceAim,strikeW*0.72).normalize();
       }
       this.aim(this.J.u[i],uVec);
       this.aim(this.J.f[i],fVec);
       if(this.J.u2&&this.J.u2.length>=2){
         const alt=prs.fourArm&&st==='atk'&&m&&(m.arm===i||m.spTier)?0.24:0;
         const shiva=prs.fourArm&&(isDance||isReactDance||!samp)?Math.sin(now*2.4+i*3.1)*0.16:0;
-        const u2d=uVec.clone().add(V((i?-0.20:0.20),-0.24+alt+shiva,0.22));
-        const f2d=fVec.clone().add(V((i?-0.08:0.08),-0.06,0.28));
-        if(!isFall&&!fullFlip){u2d.z=Math.max(0.28,u2d.z);f2d.z=Math.max(0.45,f2d.z);}
-        u2d.normalize();f2d.normalize();
+        _pU2d.copy(uVec).add(vH.set((i?-0.20:0.20),-0.24+alt+shiva,0.22));
+        _pF2d.copy(fVec).add(vK.set((i?-0.08:0.08),-0.06,0.28));
+        if(!isFall&&!fullFlip){_pU2d.z=Math.max(0.28,_pU2d.z);_pF2d.z=Math.max(0.45,_pF2d.z);}
+        _pU2d.normalize();_pF2d.normalize();
         if(window._aimWorldDelta){
-          window._aimWorldDelta(this.J.u2[i],u2d,qT);
-          window._aimWorldDelta(this.J.f2[i],f2d,qT);
+          window._aimWorldDelta(this.J.u2[i],_pU2d,qT);
+          window._aimWorldDelta(this.J.f2[i],_pF2d,qT);
         }else{
-          this.aim(this.J.u2[i],u2d);
-          this.aim(this.J.f2[i],f2d);
+          this.aim(this.J.u2[i],_pU2d);
+          this.aim(this.J.f2[i],_pF2d);
         }
       }
     }
@@ -5345,15 +5397,13 @@ function wrbSample(key,p,mirror=false){
     if(gnd){
       this.legsIK(dt,st,m,p,H,hh);
     }else{
-      const lPole=V(0,0,1);
       for(let i=0;i<2;i++){
-        const s=i?-1:1;lPole.set(s*0.2,0,1);
-        if(this.J.t[i]._R0){this.aimWithPole(this.J.t[i],c.t[i],lPole);this.aimWithPole(this.J.s[i],c.s[i],lPole);}
+        const s=i?-1:1;_pLPole.set(s*0.2,0,1);
+        if(this.J.t[i]._R0){this.aimWithPole(this.J.t[i],c.t[i],_pLPole);this.aimWithPole(this.J.s[i],c.s[i],_pLPole);}
         else{this.aim(this.J.t[i],c.t[i]);this.aim(this.J.s[i],c.s[i]);}
       }
       if(this.J.fo&&this.J.fo.length){
-        const fq0=new THREE.Quaternion();
-        for(const j of this.J.fo)this.dRot(j,fq0);
+        for(const j of this.J.fo)this.dRot(j,_pFq0);
       }
       // Ring-Floor Gravity Pin for non-IK moves (kicks, dodges, dances, intro, win): keep standing foot solidly at Y=0!
       if(this.LG&&this.J.fo.length>=2){
